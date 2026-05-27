@@ -203,14 +203,10 @@
 </style>
 
 <script>
-import { Carousel, Slide } from "vue-carousel";
-
+// 原 import { Carousel, Slide } from "vue-carousel" 在 template 未使用，移除。
 export default {
   name: "CarouselCard",
-  components: {
-    Carousel,
-    Slide
-  },
+  components: {},
   props: {},
   data() {
     return {

@@ -156,7 +156,7 @@
             <CarouselCards ref="carouselCards"></CarouselCards>
           </div>
         </el-col>
-        <el-dialog title :visible.sync="dialogVisible" @closed="closeDialog">
+        <el-dialog title v-model="dialogVisible" @closed="closeDialog">
           <div class="upper-block">
             <div class="upper-block-bkg">
               <div class="case-content-type-header">
@@ -214,13 +214,15 @@
             </div>
             <div style="text-align: center; display:block;"></div>
           </div>
-          <div class="dialog-footer" slot="footer">
-            <div class="footer-block">
-              <div class="content-state">
-                處理進度：{{ selectedCaseDetails.state }}
+          <template #footer>
+            <div class="dialog-footer">
+              <div class="footer-block">
+                <div class="content-state">
+                  處理進度：{{ selectedCaseDetails.state }}
+                </div>
               </div>
             </div>
-          </div>
+          </template>
         </el-dialog>
       </el-row>
     </transition>
@@ -233,9 +235,14 @@ import BottomGameDialog from "./BottomGameDialog.vue";
 import SvgMap from "./SvgMap.vue";
 import Workflow from "./Workflow.vue";
 import CarouselCards from "./CarouselCards.vue";
-var Highcharts = require("highcharts");
-require("highcharts/highcharts-more")(Highcharts);
-require("highcharts/modules/wordcloud.js")(Highcharts);
+// Highcharts 11：ESM import，模組需以 default 函式明確初始化
+import Highcharts from "highcharts";
+import HighchartsMore from "highcharts/highcharts-more";
+import HC_wordcloud from "highcharts/modules/wordcloud";
+import HC_accessibility from "highcharts/modules/accessibility";
+HighchartsMore(Highcharts);
+HC_wordcloud(Highcharts);
+HC_accessibility(Highcharts);
 
 
 export default {

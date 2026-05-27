@@ -1,5 +1,5 @@
 ﻿<template>
-  <el-dialog title :visible.sync="dialogVisible" @closed="closeDialog">
+  <el-dialog title v-model="visible" @closed="closeDialog">
     <div class="upper-block">
       <div class="upper-block-bkg">
         <div class="case-content-type-header">
@@ -55,13 +55,15 @@
       </div>
       <div style="text-align: center; display:block;"></div>
     </div>
-    <div class="dialog-footer" slot="footer">
-      <div class="footer-block">
-        <div class="content-state">
-          處理進度：{{ selectedCaseDetails.state }}
+    <template #footer>
+      <div class="dialog-footer">
+        <div class="footer-block">
+          <div class="content-state">
+            處理進度：{{ selectedCaseDetails.state }}
+          </div>
         </div>
       </div>
-    </div>
+    </template>
   </el-dialog>
 </template>
 
@@ -69,6 +71,18 @@
 export default {
   name: "card-detail",
   props: ["dialogVisible"],
+  emits: ["update:dialogVisible"],
+  computed: {
+    // Vue 3：不可對 prop 直接 v-model，改用 computed + emit update:xxx
+    visible: {
+      get() {
+        return this.dialogVisible;
+      },
+      set(val) {
+        this.$emit("update:dialogVisible", val);
+      }
+    }
+  },
   data: () => ({
     isDetailLoaded: false,
     selectedCaseDetails: {

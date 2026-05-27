@@ -247,9 +247,7 @@ export default {
 
 @font-face
   font-family: 'aura'
-  src: url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.woff2') format('woff2'),
-  url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.woff') format('woff'),
-  url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.ttf') format('opentype')
+  src: url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.woff2') format('woff2'), url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.woff') format('woff'), url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.ttf') format('opentype')
 
 .page1
   background-image: linear-gradient(#EFCACD, #DE8F95, #C480A2, #B69FC6, #A2CEE5, #FFFFFF)
@@ -363,7 +361,7 @@ export default {
     opacity: 0
   26%
     opacity: 1
-  40%, 85
+  40%, 85%
     opacity: .1
   78%
     opacity: 0

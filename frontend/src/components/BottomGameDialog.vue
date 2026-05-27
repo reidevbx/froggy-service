@@ -288,7 +288,7 @@ export default {
     color: white
 
 @keyframes jump
-  0% 100%
+  0%, 100%
     transform: translateY(0px)
   50%
     transform: translateY(3px)

@@ -34,9 +34,8 @@ services:
 
   frontend:
     container_name: frontend
-    image: node:10-alpine
-    platform: linux/amd64
-    command: npm run serve
+    image: node:20-alpine
+    command: sh -c "npm install && npm run serve"
     volumes:
       - ./.env:/app/.env:ro
       - ./frontend:/app

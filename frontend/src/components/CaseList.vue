@@ -13,7 +13,7 @@
             class="searchInput"
             v-model="query"
             size="small"
-            @keyup.enter.native="search(query)"
+            @keyup.enter="search(query)"
             clearable="clearable"
             placeholder="請輸入編號或內容"
           ></el-input>
@@ -31,7 +31,7 @@
             v-for="(t, index) in types"
             size="mini"
             @click="selectType(t.id)"
-            :class="{ tagSelected: t.id === options.selectedType }"
+            :class="{ tagSelected: t.id === selectedType }"
             :key="index + '-type'"
           >
             {{ t.text }}
@@ -45,7 +45,7 @@
             v-for="(s, index) in states"
             size="mini"
             @click="selectState(s.id)"
-            :class="{ tagSelected: s.id === options.selectedState }"
+            :class="{ tagSelected: s.id === selectedState }"
             :key="index + '-state'"
           >
             {{ s.text }}
@@ -55,16 +55,29 @@
           </div>
         </el-col>
         <el-col :span="22" style="max-width: 1024px;">
-          <v-server-table
-            v-if="mounted"
-            ref="dataTable"
-            url="/api/cases/vuetable"
-            :columns="columns"
-            :options="options"
+          <el-table
+            v-loading="isLoadingTable"
+            :data="tableData"
             @row-click="click"
-          ></v-server-table>
+            @sort-change="onSortChange"
+            style="width: 100%"
+          >
+            <el-table-column prop="id" label="案件編號" sortable="custom" />
+            <el-table-column prop="type" label="案件類型" sortable="custom" />
+            <el-table-column prop="create_time" label="時間" sortable="custom" :formatter="formatDate" />
+            <el-table-column prop="title" label="主旨" :formatter="formatTitle" />
+            <el-table-column prop="state" label="處理進度" sortable="custom" />
+          </el-table>
+          <el-pagination
+            layout="prev, pager, next"
+            :total="totalCount"
+            :page-size="perPage"
+            :current-page="currentPage"
+            @current-change="onPageChange"
+            style="margin-top: 12px; justify-content: center; display: flex;"
+          />
           <!-- <CardDetail :dialogVisible="dialogVisible"></CardDetail> -->
-          <el-dialog title :visible.sync="dialogVisible" @closed="closeDialog">
+          <el-dialog title v-model="dialogVisible" @closed="closeDialog">
             <div class="upper-block">
               <div class="upper-block-bkg">
                 <div class="case-content-type-header">
@@ -124,13 +137,15 @@
               </div>
               <div style="text-align: center; display:block;"></div>
             </div>
-            <div class="dialog-footer" slot="footer">
-              <div class="footer-block">
-                <div class="content-state">
-                  處理進度：{{ selectedCaseDetails.state }}
+            <template #footer>
+              <div class="dialog-footer">
+                <div class="footer-block">
+                  <div class="content-state">
+                    處理進度：{{ selectedCaseDetails.state }}
+                  </div>
                 </div>
               </div>
-            </div>
+            </template>
           </el-dialog>
         </el-col>
       </el-row>
@@ -142,7 +157,6 @@
 <script>
 import BottomGameDialog from "./BottomGameDialog.vue";
 import CardDetail from "./CardDetail.vue";
-import { Event } from "vue-tables-2";
 
 export default {
   name: "CaseList",
@@ -156,6 +170,15 @@ export default {
       isDetailLoaded: false,
       selectedRow: null,
       mounted: false,
+      // 取代 vue-tables-2：自管表格狀態，直接呼叫 /api/cases/vuetable
+      tableData: [],
+      totalCount: 0,
+      currentPage: 1,
+      perPage: 10,
+      sortField: "id",
+      sortAscending: "desc",
+      selectedType: null,
+      selectedState: null,
       types: [],
       states: [
         {
@@ -188,124 +211,12 @@ export default {
         "在這裡，你可以看到對呱吉來說最重要的事情⋯⋯",
         "事情好多⋯⋯，但是我還是會努力做完的！"
       ],
-      columns: ["id", "type", "create_time", "title", "state"],
-      options: {
-        headings: {
-          id: "案件編號",
-          type: "案件類型",
-          create_time: "時間",
-          title: "主旨",
-          state: "處理進度"
-        },
-        texts: {
-          // count: '顯示 {count} 筆資料中的第 {from} 到 {to} 筆資料 | 共有 {count} 筆資料 | One record',
-          count: " |  | ",
-          filter: "搜尋：",
-          filterPlaceholder: "輸入編號或內容",
-          loading: "讀取中...",
-          noResults: "找無相關記錄",
-          filterBy: "請輸入{column}",
-          defaultOption: "選擇{column}"
-        },
-        columnsDisplay: {
-          id: "min_desktop",
-          create_time: "min_tabletL"
-        },
-        sortable: ["id", "state", "type", "create_time"],
-        debounce: 800,
-        // filterable: false,
-        filterable: ["id", "title", "type", "state"],
-        sortIcon: {
-          base: "fas",
-          up: "fa-sort-up",
-          down: "fa-sort-down",
-          is: "fa-sort"
-        },
-        filterByColumn: false,
-        listColumns: {
-          state: [
-            { id: "arranged", text: "處理中" },
-            { id: "closed", text: "已結案" },
-            { id: "disapproved", text: "不受理" }
-          ],
-          type: []
-        },
-        customFilters: [
-          {
-            name: "alphabet",
-            callback: function(row, query) {
-              return row.id == query;
-            }
-          }
-        ],
-        initFilters: {
-          GENERIC: ""
-        },
-        perPage: 10,
-        perPageValues: [10],
-        selectedType: null,
-        selectedState: null,
-        requestAdapter(data) {
-          return {
-            limit: this.perPage,
-            sort: data.orderBy ? data.orderBy : "id",
-            ascending: data.ascending ? "desc" : "asc",
-            query: data.query,
-            page: data.page,
-            type: this.selectedType,
-            state: this.selectedState
-          };
-        },
-        responseAdapter({ data }) {
-          return {
-            data: data.data,
-            count: data.count
-          };
-        },
-        templates: {
-          create_time(h, row) {
-            let dateList = row.create_time.split("-");
-            let dateFormatted =
-              dateList[0] + "年" + dateList[1] + "月" + dateList[2] + "日";
-            return dateFormatted;
-          },
-          title(h, row) {
-            let showLimit = this.$store.state.isMobile ? 10 : 18;
-            let title = row.title;
-            if (title.length > showLimit) {
-              return title.substring(0, showLimit) + "...";
-            } else {
-              return title;
-            }
-          }
-        }
-      }
     };
   },
   created() {
     if (this.$store.state.isMobile === true) {
-      this.options.perPage = 8;
+      this.perPage = 8;
     }
-    const _this = this;
-    Event.$off(["vue-tables.pagination", "vue-tables.loaded"]);
-    Event.$on("vue-tables.pagination", function() {
-      if (_this.$store.state.isLoadingTable === false) {
-        _this.$store.commit("setIsLoadingTable", true);
-        this.loading = this.$loading({
-          lock: true,
-          text: "案件資料讀取中",
-          target: ".row-table",
-          spinner: "el-icon-loading",
-          background: "rgba(0, 0, 0, 0.7)"
-        });
-      }
-    });
-    Event.$on("vue-tables.loaded", function() {
-      if (_this.$store.state.isLoadingTable === true) {
-        _this.$store.commit("setIsLoadingTable", false);
-        this.loading.close();
-      }
-    });
   },
   mounted() {
     this.showMainContent = true;
@@ -318,7 +229,6 @@ export default {
         let type = { id: types[key]["id"], text: types[key]["name"] };
         filterTypes.push(type);
       }
-      this.options.listColumns.type = filterTypes;
       this.types = filterTypes;
     });
     let keyword = this.$route.query.keyword || null;
@@ -332,23 +242,58 @@ export default {
       let type = this.$store.state.types.find(t => {
         return t.name == category;
       });
-      let typeId = type.id || null;
-      this.options.selectedType = typeId;
+      this.selectedType = type ? type.id : null;
     }
-  },
-  updated() {
-    this.$nextTick(() => {
-      if (!this.searched) {
-        setTimeout(() => {
-          this.search(this.query);
-          this.searched = true;
-        }, 150);
-      }
-    });
+
+    this.fetchCases();
   },
   methods: {
+    // 取代 vue-tables-2：直接呼叫 /api/cases/vuetable，對應後端 limit/sort/ascending/query/page
+    fetchCases() {
+      this.$store.commit("setIsLoadingTable", true);
+      this.$axios
+        .get("/api/cases/vuetable", {
+          params: {
+            limit: this.perPage,
+            sort: this.sortField,
+            ascending: this.sortAscending,
+            query: this.query,
+            page: this.currentPage,
+            type: this.selectedType,
+            state: this.selectedState
+          }
+        })
+        .then(response => {
+          this.tableData = response.data.data;
+          this.totalCount = response.data.count;
+        })
+        .catch(e => console.log(e))
+        .finally(() => {
+          this.$store.commit("setIsLoadingTable", false);
+        });
+    },
+    formatDate(row) {
+      if (!row.create_time) return "";
+      const d = row.create_time.split("-");
+      return `${d[0]}年${d[1]}月${d[2]}日`;
+    },
+    formatTitle(row) {
+      const showLimit = this.$store.state.isMobile ? 10 : 18;
+      const title = row.title || "";
+      return title.length > showLimit ? title.substring(0, showLimit) + "..." : title;
+    },
+    onPageChange(page) {
+      this.currentPage = page;
+      this.fetchCases();
+    },
+    onSortChange({ prop, order }) {
+      if (prop) this.sortField = prop;
+      // element-plus: ascending / descending；對應後端 asc / desc
+      this.sortAscending = order === "ascending" ? "asc" : "desc";
+      this.fetchCases();
+    },
     click: function(clickedRow) {
-      let caseId = clickedRow.row.id;
+      let caseId = clickedRow.id;
       this.isDetailLoaded = false;
       const loading = this.$loading({
         lock: true,
@@ -357,7 +302,7 @@ export default {
         spinner: "el-icon-loading",
         background: "rgba(0, 0, 0, 0.7)"
       });
-      this.axios
+      this.$axios
         .get("/api/cases/" + caseId)
         .then(response => {
           this.selectedCaseDetails = response.data;
@@ -370,7 +315,7 @@ export default {
         .catch(e => console.log(e))
         .finally(() => {
           const t = document.getElementsByClassName("case-content")[0];
-          t.scrollTo(0, 0);
+          if (t) t.scrollTo(0, 0);
         });
     },
     closeDialog: function() {
@@ -396,24 +341,29 @@ export default {
       this.$router.push(direction);
     },
     search: function(query) {
-      this.$refs.dataTable.query = query;
-      this.$refs.dataTable.refresh();
+      this.query = query;
+      this.currentPage = 1;
+      this.fetchCases();
     },
     selectType: function(typeId) {
-      this.options.selectedType = typeId;
-      this.search(this.query);
+      this.selectedType = typeId || null;
+      this.currentPage = 1;
+      this.fetchCases();
     },
     selectState: function(state) {
-      this.options.selectedState = state;
-      this.search(this.query);
+      this.selectedState = state || null;
+      this.currentPage = 1;
+      this.fetchCases();
     }
   },
   computed: {
+    isLoadingTable() {
+      return this.$store.state.isLoadingTable;
+    },
     reverseCaseProcess() {
       return this.selectedCaseDetails.arranges.slice(0).reverse();
     }
-  },
-  props: []
+  }
 };
 </script>
 

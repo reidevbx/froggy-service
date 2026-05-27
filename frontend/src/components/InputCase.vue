@@ -15,7 +15,7 @@
         <el-input placeholder="請輸入案件主旨" v-model.trim="cases.title"></el-input>
       </el-form-item>
       <el-form-item label="案件內容" prop="content">
-        <el-input rows="5" type="textarea" placeholder="請輸入案件內容" v-model="cases.content"></el-input>
+        <el-input :rows="5" type="textarea" placeholder="請輸入案件內容" v-model="cases.content"></el-input>
       </el-form-item>
       <el-form-item label="相關地點" prop="location">
         <el-input placeholder="e.g. 信義路三段" v-model.trim="cases.location"></el-input>
@@ -33,11 +33,15 @@
         :data="upload_data"
         :accept="acceptFileType"
         :limit="5">
-        <el-button slot="trigger" type="primary">上傳檔案</el-button>
-        <div v-if="$store.state.isInApp" slot="tip" class="el-upload__tip" style="color: #ff944d !important;">特定手機的應用程式內瀏覽器（InAppBrowser），可能無法上傳檔案，請使用手機原生瀏覽器。</div>
-        <div slot="tip" class="el-upload__tip">1.上傳單檔限制為10MB，最多5個檔案。</div>
-        <div v-if="!$store.state.isMobile" slot="tip" class="el-upload__tip">2.可上傳的檔案類型為jpg, jpeg, png, mpg, mpeg, avi, wmv, mp3, mp4, zip, rar, 7z, txt, doc, docx, ppt, pptx, pdf, odt, xls, xlsx, key, pages, numbers。</div>
-        <div v-if="$store.state.isMobile" slot="tip" class="el-upload__tip">2.可上傳的檔案類型為jpg, jpeg, png。</div>
+        <template #trigger>
+          <el-button type="primary">上傳檔案</el-button>
+        </template>
+        <template #tip>
+          <div v-if="$store.state.isInApp" class="el-upload__tip" style="color: #ff944d !important;">特定手機的應用程式內瀏覽器（InAppBrowser），可能無法上傳檔案，請使用手機原生瀏覽器。</div>
+          <div class="el-upload__tip">1.上傳單檔限制為10MB，最多5個檔案。</div>
+          <div v-if="!$store.state.isMobile" class="el-upload__tip">2.可上傳的檔案類型為jpg, jpeg, png, mpg, mpeg, avi, wmv, mp3, mp4, zip, rar, 7z, txt, doc, docx, ppt, pptx, pdf, odt, xls, xlsx, key, pages, numbers。</div>
+          <div v-if="$store.state.isMobile" class="el-upload__tip">2.可上傳的檔案類型為jpg, jpeg, png。</div>
+        </template>
       </el-upload>
     </el-form>
     <div class="form-footer-btn">
@@ -48,10 +52,13 @@
 </template>
 
 <script>
+// vue-uuid 3（Vue 3）：不再透過 this.$uuid，改為具名匯出 uuid 物件
+import { uuid } from 'vue-uuid'
+
 export default {
   name: 'InputCase',
   created () {
-    this.cases.uuid = this.$uuid.v1()
+    this.cases.uuid = uuid.v1()
     this.upload_data.case_uuid = this.cases.uuid
     if (!this.$store.state.isMobile) {
       this.acceptFileType += ',.mpg,.mpeg,.avi,.wmv,.mp3,.mp4,.zip,.rar,.7z,.doc,.docx,.ppt,.pptx,.pdf,.odt,.xls,.xlsx,.key,.pages,.numbers,.txt'
