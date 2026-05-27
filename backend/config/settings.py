@@ -27,20 +27,16 @@ DJANGO_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.postgres',
     'django.contrib.sites',
-    'suit',
-    'django.contrib.admin.apps.SimpleAdminConfig',
+    'django.contrib.admin',
 ]
 
 THIRD_PARTY_APPS = [
     'rest_framework',
     'ckeditor',
     'storages',
-    'suit_ckeditor',
     'fsm_admin',
     'drf_yasg',
     'django_admin_lightweight_date_hierarchy',
-    'date_range_filter',
-    'suit_dashboard',
     'tagulous',
 ]
 
@@ -395,18 +391,10 @@ FILE_LIMIT_PER_CASE = FILE_LIMIT_PER_FILE * FILE_LIMIT_CASE
 FILE_LIMIT_PER_DAY = FILE_LIMIT_PER_CASE * 10
 
 
-# DJANGO SUIT
+# ADMIN
 # ------------------------------------------------------------------------------
-# See: https://django-suit.readthedocs.io/en/develop/configuration.html#customization
-SUIT_CONFIG = {
-    'ADMIN_NAME': _("Froggy's Service"),
-    'SEARCH_URL': 'admin:cases_case_changelist',
-    'HEADER_DATE_FORMAT': 'l, Y F j',
-    'HEADER_TIME_FORMAT': 'H:i',
-    'LIST_PER_PAGE': 50,
-    'CONFIRM_UNSAVED_CHANGES': True,
-    'MENU_EXCLUDE': ('sites',),
-}
+# 拆除 django-suit 後改用 Django 原生 admin；自訂站名沿用原 SUIT_CONFIG 的 ADMIN_NAME。
+admin_site_header = "Froggy's Service"
 
 # JWT
 # ------------------------------------------------------------------------------

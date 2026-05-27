@@ -9,11 +9,8 @@ from drf_yasg import openapi
 
 from config.api import api
 
-from .site import DashboardSite
-
-admin.site = DashboardSite()
-admin.sites.site = admin.site
-admin.autodiscover()
+# 原本以 suit_dashboard 的 DashboardSite 取代 admin 首頁顯示圖表儀表板；
+# 拆除 django-suit 後改回 Django 原生 admin。圖表資料仍由 /api/cases/insights/* 提供。
 
 schema_view = get_schema_view(
     openapi.Info(

@@ -9,15 +9,11 @@ from django.forms import TextInput, ModelForm
 from django.db.models import Q
 from django.utils.translation import ugettext_lazy as _
 
+from django.forms import Textarea, SplitDateTimeWidget
+
 import tagulous
-from suit_ckeditor.widgets import CKEditorWidget
+from ckeditor.widgets import CKEditorWidget
 from fsm_admin.mixins import FSMTransitionMixin
-from date_range_filter import DateRangeFilter
-from suit.widgets import (
-    EnclosedInput,
-    AutosizedTextarea,
-    SuitSplitDateTimeWidget,
-)
 from tagulous.forms import TagWidget
 
 from apps.cases.models import Case, CaseHistory
@@ -28,8 +24,8 @@ from apps.files.models import CaseFile
 class ArrangeInlineForm(ModelForm):
     class Meta:
         widgets = {
-            'content': CKEditorWidget(attrs={'class': 'input-mini'}),
-            'arrange_time': SuitSplitDateTimeWidget(),
+            'content': CKEditorWidget(),
+            'arrange_time': SplitDateTimeWidget(),
         }
 
     def clean(self):
@@ -71,7 +67,6 @@ class ArrangeInline(FSMTransitionMixin, admin.StackedInline):
     model = Arrange
     extra = 0
     verbose_name_plural = _('Arranges')
-    suit_classes = 'suit-tab suit-tab-arranges'
 
     def get_fields(self, request, obj=None):
         fields = ['state', 'title', 'content', 'arrange_time', 'publish_time']
@@ -89,7 +84,6 @@ class ArrangeInline(FSMTransitionMixin, admin.StackedInline):
 class CaseFileInline(admin.TabularInline):
     model = CaseFile
     verbose_name_plural = _('Case File')
-    suit_classes = 'suit-tab suit-tab-files'
     fields = ('file', 'type', 'preview', 'upload_time')
     readonly_fields = ('preview', 'upload_time')
     extra = 0
@@ -97,17 +91,19 @@ class CaseFileInline(admin.TabularInline):
 
 class CaseForm(ModelForm):
     class Meta:
+        # 原本使用 suit 的 EnclosedInput / AutosizedTextarea 與 suit grid class
+        # （input-mini 等），拆除 suit 後改用 Django 原生 widget。
         widgets = {
-            'number': TextInput(attrs={'class': 'input-mini'}),
-            'title': TextInput(attrs={'class': 'input-xxlarge'}),
-            'content': AutosizedTextarea(attrs={'class': 'input-xxlarge'}),
-            'location': TextInput(attrs={'class': 'input-xlarge'}),
-            'username': EnclosedInput(append='icon-user', attrs={'class': 'input-small'}),
-            'mobile': TextInput(attrs={'class': 'input-small'}),
-            'email': EnclosedInput(append='icon-envelope', attrs={'class': 'input-medium'}),
-            'disapprove_info': AutosizedTextarea(attrs={'class': 'input-xxlarge'}),
-            'note': AutosizedTextarea(attrs={'class': 'input-xxlarge'}),
-            'tags': TagWidget(attrs={'class': 'input-xxlarge'}),
+            'number': TextInput(),
+            'title': TextInput(),
+            'content': Textarea(),
+            'location': TextInput(),
+            'username': TextInput(),
+            'mobile': TextInput(),
+            'email': TextInput(),
+            'disapprove_info': Textarea(),
+            'note': Textarea(),
+            'tags': TagWidget(),
         }
         help_texts = {
             'tags': '使用逗號分隔多個標籤',
@@ -130,68 +126,36 @@ class CaseAdmin(FSMTransitionMixin, ModelAdmin):
         'region',
         'state',
         'priority',
-        ('open_time', DateRangeFilter),
-        ('close_time', DateRangeFilter),
+        ('open_time', admin.DateFieldListFilter),
+        ('close_time', admin.DateFieldListFilter),
     )
     list_select_related = True
     date_hierarchy = 'create_time'
     date_hierarchy_drilldown = False
     readonly_fields = ('number', 'state', 'create_time', 'open_time', 'close_time')
     ordering = ('-id',)
+    # 原本以 suit 的 suit-tab 分頁顯示，拆除 suit 後改為原生單頁 fieldsets，
+    # 所有欄位與分組保留，僅失去分頁 UI。
     fieldsets = [
         ('案件', {
-            'classes': ('suit-tab suit-tab-general',),
             'description': '成案時間與結案時間在案件狀態更新時（已排程、已結案）自動紀錄',
             'fields': ['number', 'priority', 'state', 'create_time', 'open_time', 'close_time'],
         }),
         ('案件資訊', {
-            'classes': ('suit-tab suit-tab-general',),
             'description': '案件相關資訊',
             'fields': ['type', 'region', 'title', 'content', 'location'],
         }),
         ('案件人', {
-            'classes': ('suit-tab suit-tab-general',),
             'description': '案件人個人資訊',
             'fields': ['username', 'mobile', 'email', 'address'],
         }),
         ('內部紀錄事項', {
-            'classes': ('suit-tab suit-tab-general',),
             'description': '案件設為不受理前須填寫不受理理由',
             'fields': ['disapprove_info', 'note', 'tags'],
         }),
     ]
 
     inlines = (ArrangeInline, CaseFileInline)
-
-    suit_form_includes = (
-        ('case_history_list.html', '', 'histories'),
-        ('sendgrid_mail_list.html', '', 'sendgrid_mails'),
-    )
-
-    class Media:
-        """Django suit的DateFilter需要引用的外部資源"""
-        js = ['/admin/jsi18n/']
-
-    def get_form(self, request, obj=None, **kwargs):
-        self._obj = obj
-        return super(CaseAdmin, self).get_form(request, obj, **kwargs)
-
-    @property
-    def suit_form_tabs(self):
-        obj = self._obj
-        tabs = [
-            ('general', _('General')),
-            ('files', _('Files')),
-            ('histories', _('Case Histories')),
-        ]
-
-        if obj and obj.state in ['arranged', 'closed']:
-            tabs.append(('arranges', _('Arranges')))
-
-        if obj and obj.sendgrid_mails.count() > 0:
-            tabs.append(('sendgrid_mails', _('Mails')))
-
-        return tabs
 
     def save_model(self, request, obj, form, change):
         """於post_save時取得編輯者"""
