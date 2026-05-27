@@ -35,6 +35,7 @@ services:
   frontend:
     container_name: frontend
     image: node:10-alpine
+    platform: linux/amd64
     command: npm run serve
     volumes:
       - ./.env:/app/.env:ro

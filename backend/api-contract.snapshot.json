@@ -1,0 +1,917 @@
+{
+  "basePath": "/api",
+  "consumes": [
+    "application/json"
+  ],
+  "definitions": {},
+  "info": {
+    "contact": {
+      "email": "admin@example.com"
+    },
+    "license": {
+      "name": "MIT License"
+    },
+    "title": "Froggy's Service API",
+    "version": "v1"
+  },
+  "paths": {
+    "/cases/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_list",
+        "parameters": [
+          {
+            "description": "Which field to use when ordering the results.",
+            "in": "query",
+            "name": "ordering",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "A search term.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "IDs to exclude.",
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Filter by type name or ID.",
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Filter by region name or ID.",
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Number of results to return per page.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "The initial index from which to return the results.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "count": {
+                  "type": "integer"
+                },
+                "next": {
+                  "format": "uri",
+                  "type": "string",
+                  "x-nullable": true
+                },
+                "previous": {
+                  "format": "uri",
+                  "type": "string",
+                  "x-nullable": true
+                },
+                "results": {
+                  "items": {
+                    "properties": {
+                      "content": {
+                        "minLength": 1,
+                        "title": "內容",
+                        "type": "string"
+                      },
+                      "create_time": {
+                        "readOnly": true,
+                        "title": "Create time",
+                        "type": "string"
+                      },
+                      "id": {
+                        "readOnly": true,
+                        "title": "ID",
+                        "type": "integer"
+                      },
+                      "location": {
+                        "maxLength": 255,
+                        "title": "有關地點",
+                        "type": "string",
+                        "x-nullable": true
+                      },
+                      "number": {
+                        "maxLength": 6,
+                        "title": "案件編號",
+                        "type": "string",
+                        "x-nullable": true
+                      },
+                      "region": {
+                        "readOnly": true,
+                        "title": "Region",
+                        "type": "string"
+                      },
+                      "state": {
+                        "readOnly": true,
+                        "title": "State",
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 255,
+                        "minLength": 1,
+                        "title": "案件主旨",
+                        "type": "string"
+                      },
+                      "type": {
+                        "readOnly": true,
+                        "title": "Type",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "content"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "count",
+                "results"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_content_wordcloud/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_content_wordcloud",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_line/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_line",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_region_case_count_and_top_type/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_region_case_count_and_top_type",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_region_line/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_region_line",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_region_packed_bubble/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_region_packed_bubble",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_region_pie/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_region_pie",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_state_packed_bubble/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_state_packed_bubble",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_state_pie/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_state_pie",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_type_line/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_type_line",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_type_packed_bubble/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_type_packed_bubble",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/insights/case_type_pie/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_insights_case_type_pie",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/vuetable/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_vuetable",
+        "parameters": [
+          {
+            "description": "Which field to use when ordering the results.",
+            "in": "query",
+            "name": "ordering",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "A search term.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "IDs to exclude.",
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Filter by type name or ID.",
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Filter by region name or ID.",
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Number of results to return per page.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "The initial index from which to return the results.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "count": {
+                  "type": "integer"
+                },
+                "next": {
+                  "format": "uri",
+                  "type": "string",
+                  "x-nullable": true
+                },
+                "previous": {
+                  "format": "uri",
+                  "type": "string",
+                  "x-nullable": true
+                },
+                "results": {
+                  "items": {
+                    "properties": {
+                      "content": {
+                        "minLength": 1,
+                        "title": "內容",
+                        "type": "string"
+                      },
+                      "create_time": {
+                        "readOnly": true,
+                        "title": "Create time",
+                        "type": "string"
+                      },
+                      "id": {
+                        "readOnly": true,
+                        "title": "ID",
+                        "type": "integer"
+                      },
+                      "location": {
+                        "maxLength": 255,
+                        "title": "有關地點",
+                        "type": "string",
+                        "x-nullable": true
+                      },
+                      "number": {
+                        "maxLength": 6,
+                        "title": "案件編號",
+                        "type": "string",
+                        "x-nullable": true
+                      },
+                      "region": {
+                        "readOnly": true,
+                        "title": "Region",
+                        "type": "string"
+                      },
+                      "state": {
+                        "readOnly": true,
+                        "title": "State",
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 255,
+                        "minLength": 1,
+                        "title": "案件主旨",
+                        "type": "string"
+                      },
+                      "type": {
+                        "readOnly": true,
+                        "title": "Type",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "content"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "count",
+                "results"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": []
+    },
+    "/cases/{id}/": {
+      "get": {
+        "description": "",
+        "operationId": "cases_read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "arranges": {
+                  "items": {
+                    "properties": {
+                      "arrange_time": {
+                        "readOnly": true,
+                        "title": "Arrange time",
+                        "type": "string"
+                      },
+                      "content": {
+                        "minLength": 1,
+                        "title": "內容",
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 120,
+                        "minLength": 1,
+                        "title": "處理進度",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "content"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "content": {
+                  "minLength": 1,
+                  "title": "內容",
+                  "type": "string"
+                },
+                "create_time": {
+                  "readOnly": true,
+                  "title": "Create time",
+                  "type": "string"
+                },
+                "disapprove_info": {
+                  "title": "結案（不受理）原因",
+                  "type": "string",
+                  "x-nullable": true
+                },
+                "id": {
+                  "readOnly": true,
+                  "title": "ID",
+                  "type": "integer"
+                },
+                "location": {
+                  "maxLength": 255,
+                  "title": "有關地點",
+                  "type": "string",
+                  "x-nullable": true
+                },
+                "number": {
+                  "maxLength": 6,
+                  "title": "案件編號",
+                  "type": "string",
+                  "x-nullable": true
+                },
+                "region": {
+                  "readOnly": true,
+                  "title": "Region",
+                  "type": "string"
+                },
+                "state": {
+                  "readOnly": true,
+                  "title": "State",
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 255,
+                  "minLength": 1,
+                  "title": "案件主旨",
+                  "type": "string"
+                },
+                "type": {
+                  "readOnly": true,
+                  "title": "Type",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "content",
+                "arranges"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "tags": [
+          "cases"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "A unique integer value identifying this 案件.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ]
+    },
+    "/marquees/": {
+      "get": {
+        "description": "",
+        "operationId": "marquees_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "items": {
+                "properties": {
+                  "display": {
+                    "title": "是否顯示",
+                    "type": "boolean"
+                  },
+                  "message": {
+                    "maxLength": 255,
+                    "minLength": 1,
+                    "title": "訊息內容",
+                    "type": "string"
+                  },
+                  "order": {
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "title": "排序",
+                    "type": "integer",
+                    "x-nullable": true
+                  }
+                },
+                "required": [
+                  "message"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          }
+        },
+        "tags": [
+          "marquees"
+        ]
+      },
+      "parameters": []
+    },
+    "/marquees/{id}/": {
+      "get": {
+        "description": "",
+        "operationId": "marquees_read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "display": {
+                  "title": "是否顯示",
+                  "type": "boolean"
+                },
+                "message": {
+                  "maxLength": 255,
+                  "minLength": 1,
+                  "title": "訊息內容",
+                  "type": "string"
+                },
+                "order": {
+                  "maximum": 2147483647,
+                  "minimum": 0,
+                  "title": "排序",
+                  "type": "integer",
+                  "x-nullable": true
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "tags": [
+          "marquees"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "A unique integer value identifying this 跑馬燈訊息.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ]
+    },
+    "/regions/": {
+      "get": {
+        "description": "",
+        "operationId": "regions_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "readOnly": true,
+                    "title": "ID",
+                    "type": "integer"
+                  },
+                  "name": {
+                    "maxLength": 50,
+                    "minLength": 1,
+                    "title": "名稱",
+                    "type": "string"
+                  },
+                  "update_time": {
+                    "format": "date-time",
+                    "readOnly": true,
+                    "title": "上次更新",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          }
+        },
+        "tags": [
+          "regions"
+        ]
+      },
+      "parameters": []
+    },
+    "/regions/{id}/": {
+      "get": {
+        "description": "",
+        "operationId": "regions_read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "id": {
+                  "readOnly": true,
+                  "title": "ID",
+                  "type": "integer"
+                },
+                "name": {
+                  "maxLength": 50,
+                  "minLength": 1,
+                  "title": "名稱",
+                  "type": "string"
+                },
+                "update_time": {
+                  "format": "date-time",
+                  "readOnly": true,
+                  "title": "上次更新",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "tags": [
+          "regions"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "A unique integer value identifying this 地區.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ]
+    },
+    "/types/": {
+      "get": {
+        "description": "",
+        "operationId": "types_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "readOnly": true,
+                    "title": "ID",
+                    "type": "integer"
+                  },
+                  "name": {
+                    "maxLength": 50,
+                    "minLength": 1,
+                    "title": "名稱",
+                    "type": "string"
+                  },
+                  "update_time": {
+                    "format": "date-time",
+                    "readOnly": true,
+                    "title": "上次更新",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          }
+        },
+        "tags": [
+          "types"
+        ]
+      },
+      "parameters": []
+    },
+    "/types/{id}/": {
+      "get": {
+        "description": "",
+        "operationId": "types_read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "properties": {
+                "id": {
+                  "readOnly": true,
+                  "title": "ID",
+                  "type": "integer"
+                },
+                "name": {
+                  "maxLength": 50,
+                  "minLength": 1,
+                  "title": "名稱",
+                  "type": "string"
+                },
+                "update_time": {
+                  "format": "date-time",
+                  "readOnly": true,
+                  "title": "上次更新",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "tags": [
+          "types"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "A unique integer value identifying this 案件類型.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ]
+    },
+    "/users/token_auth/": {
+      "parameters": [],
+      "post": {
+        "description": "",
+        "operationId": "users_token_auth",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "users"
+        ]
+      }
+    }
+  },
+  "produces": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "basic": []
+    }
+  ],
+  "securityDefinitions": {
+    "basic": {
+      "in": "header",
+      "name": "API Key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0"
+}
