@@ -7,7 +7,7 @@ from rest_framework.exceptions import ValidationError
 from apps.cases.models import Case
 from apps.users.models import User
 from apps.files import models
-from .storages import TempStorage
+from .storages import temp_storage
 
 ROOT_DIR = settings.ROOT_DIR
 
@@ -38,9 +38,9 @@ class TempFileTestCase(BaseTestCase):
     def test_delete(self):
         file = self.upload('test.txt', uuid.uuid4())
         file_name = file.file.name
-        self.assertTrue(TempStorage().exists(name=file_name))
+        self.assertTrue(temp_storage().exists(name=file_name))
         file.delete()
-        self.assertFalse(TempStorage().exists(name=file_name))
+        self.assertFalse(temp_storage().exists(name=file_name))
 
     def test_duplicate_raise(self):
         file1 = self.upload('test.txt', uuid.uuid4())

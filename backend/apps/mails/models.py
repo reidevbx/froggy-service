@@ -4,7 +4,7 @@ import sendgrid
 from python_http_client.exceptions import HTTPError
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from sendgrid.helpers.mail import Email, Mail, From, To
 from django.contrib.postgres.fields import HStoreField
 from django.db.models import (

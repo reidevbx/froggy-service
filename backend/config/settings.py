@@ -10,7 +10,7 @@ https://docs.djangoproject.com/en/dev/ref/settings/
 import environ
 import datetime
 
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 ROOT_DIR = environ.Path(__file__) - 2
 
@@ -208,6 +208,12 @@ TEMPLATES = [
 # ------------------------------------------------------------------------------
 # See https://docs.djangoproject.com/en/2.1/ref/contrib/sites/
 SITE_ID = 1
+
+# DEFAULT PRIMARY KEY FIELD TYPE
+# ------------------------------------------------------------------------------
+# Django 3.2 起預設改為 BigAutoField；既有資料表的 PK 為 AutoField（integer），
+# 明確設為 AutoField 以維持現狀、避免產生變更 PK 型別的 migration。
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 # PASSWORD STORAGE SETTINGS
 # ------------------------------------------------------------------------------

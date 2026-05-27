@@ -4,13 +4,13 @@ import imghdr
 
 from django.db import models
 from django.core.files.base import ContentFile
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from django.conf import settings
 from django.utils.safestring import mark_safe
 
 from rest_framework.exceptions import ValidationError
 
-from .storages import CaseStorage, TempStorage
+from .storages import case_storage, temp_storage
 
 
 class FileType(object):
@@ -34,7 +34,7 @@ class TempFile(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, unique=True)
     user = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='tempfiles', verbose_name=_('Temp File'))
     case_uuid = models.UUIDField(verbose_name=_('UUID'))
-    file = models.FileField(storage=TempStorage(), verbose_name=_('Temp file'))
+    file = models.FileField(storage=temp_storage, verbose_name=_('Temp file'))
     file_name = models.CharField(max_length=255, null=True, blank=True, editable=False, verbose_name=_('File Name'))
     size = models.PositiveIntegerField(editable=False, verbose_name=_('Size'))
     upload_time = models.DateTimeField(auto_now=True, verbose_name=_('Upload Time'))
@@ -114,7 +114,7 @@ class CaseFile(models.Model):
     """
     case = models.ForeignKey('cases.Case', on_delete=models.CASCADE, related_name='casefiles', verbose_name=_('Case File'))
     type = models.CharField(max_length=20, default=FileType.CASE, choices=FileType.CHOICES, verbose_name=_('File Type'))
-    file = models.FileField(storage=CaseStorage(), verbose_name=_('Case File'))
+    file = models.FileField(storage=case_storage, verbose_name=_('Case File'))
     file_name = models.CharField(max_length=255, null=True, blank=True, editable=False, verbose_name=_('File Name'))
     upload_time = models.DateTimeField(auto_now=True, verbose_name=_('Upload Time'))
 

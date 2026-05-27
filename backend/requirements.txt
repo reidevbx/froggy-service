@@ -1,4 +1,4 @@
-Django==2.2.27
+Django==3.2.25
 django-environ==0.8.1
 flake8==4.0.1
 gevent==21.12.0

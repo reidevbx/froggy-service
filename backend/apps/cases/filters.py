@@ -1,5 +1,5 @@
-from django.utils.encoding import force_text
-from django.utils.translation import ugettext_lazy as _
+from django.utils.encoding import force_str
+from django.utils.translation import gettext_lazy as _
 from django.db.models import Q
 from rest_framework.filters import BaseFilterBackend
 from rest_framework.compat import (
@@ -35,8 +35,8 @@ class ExcludeIDFilter(BaseFilterBackend):
                 required=False,
                 location='query',
                 schema=coreschema.String(
-                    title=force_text(self.title),
-                    description=force_text(self.description)
+                    title=force_str(self.title),
+                    description=force_str(self.description)
                 )
             )
         ]
@@ -72,8 +72,8 @@ class CaseTypeFilter(BaseFilterBackend):
                 required=False,
                 location='query',
                 schema=coreschema.String(
-                    title=force_text(self.title),
-                    description=force_text(self.description)
+                    title=force_str(self.title),
+                    description=force_str(self.description)
                 )
             )
         ]
@@ -109,8 +109,8 @@ class CaseRegionFilter(BaseFilterBackend):
                 required=False,
                 location='query',
                 schema=coreschema.String(
-                    title=force_text(self.title),
-                    description=force_text(self.description)
+                    title=force_str(self.title),
+                    description=force_str(self.description)
                 )
             )
         ]

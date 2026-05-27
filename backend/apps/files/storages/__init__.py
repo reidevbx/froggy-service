@@ -2,13 +2,13 @@ from django.conf import settings
 
 
 if settings.USE_GCS:
-    from .gcloud import CaseStorage, TempStorage
+    from .gcloud import case_storage, temp_storage
 
 else:
-    from .local import CaseStorage, TempStorage
+    from .local import case_storage, temp_storage
 
 
 __all__ = (
-    CaseStorage,
-    TempStorage,
+    'case_storage',
+    'temp_storage',
 )

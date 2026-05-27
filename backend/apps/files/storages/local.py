@@ -3,21 +3,20 @@ from django.conf import settings
 from django.core.files.storage import FileSystemStorage
 
 
-class BaseFileSystemStorage:
-    relative_location = None
-    relative_base_url = None
-
-    def __new__(cls):
-        location = os.path.join(settings.MEDIA_ROOT, cls.relative_location)
-        base_url = os.path.join(settings.MEDIA_URL, cls.relative_base_url)
-        if not os.path.exists(location):
-            os.makedirs(location)
-        return FileSystemStorage(location=location, base_url=base_url)
+def _build_storage(relative):
+    location = os.path.join(settings.MEDIA_ROOT, relative)
+    base_url = os.path.join(settings.MEDIA_URL, relative)
+    if not os.path.exists(location):
+        os.makedirs(location)
+    return FileSystemStorage(location=location, base_url=base_url)
 
 
-class CaseStorage(BaseFileSystemStorage):
-    relative_location = relative_base_url = 'case-files'
+# 改為 callable storage：FileField(storage=case_storage) 傳函式參照，
+# migration 只序列化函式路徑而非展開的絕對路徑，避免將環境相關路徑寫死進 migration。
+# （Django 3.1+ 支援 FileField 的 callable storage。）
+def case_storage():
+    return _build_storage('case-files')
 
 
-class TempStorage(BaseFileSystemStorage):
-    relative_location = relative_base_url = 'temp-files'
+def temp_storage():
+    return _build_storage('temp-files')
