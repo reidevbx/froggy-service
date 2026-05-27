@@ -1,4 +1,4 @@
-FROM python:3.8-slim
+FROM python:3.12-slim
 
 # python envs
 ENV PYTHONFAULTHANDLER=1 \
@@ -8,8 +8,10 @@ ENV PYTHONFAULTHANDLER=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=on \
     PIP_DEFAULT_TIMEOUT=100
 
+# gettext: compilemessages 需要；libpq5: psycopg3 執行期依賴；curl: healthcheck 需要
 RUN apt-get update \
-    && apt-get install -y gettext libgettextpo-dev
+    && apt-get install -y --no-install-recommends gettext libgettextpo-dev libpq5 curl \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 

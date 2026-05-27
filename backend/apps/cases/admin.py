@@ -1,15 +1,10 @@
-import datetime
 import re
-import calendar
-from django.utils import timezone
 from django.contrib import admin
 from django.forms import ValidationError
 from django.contrib.admin import ModelAdmin
-from django.forms import TextInput, ModelForm
+from django.forms import TextInput, ModelForm, Textarea, SplitDateTimeWidget
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
-
-from django.forms import Textarea, SplitDateTimeWidget
 
 import tagulous
 from ckeditor.widgets import CKEditorWidget
@@ -131,7 +126,6 @@ class CaseAdmin(FSMTransitionMixin, ModelAdmin):
     )
     list_select_related = True
     date_hierarchy = 'create_time'
-    date_hierarchy_drilldown = False
     readonly_fields = ('number', 'state', 'create_time', 'open_time', 'close_time')
     ordering = ('-id',)
     # 原本以 suit 的 suit-tab 分頁顯示，拆除 suit 後改為原生單頁 fieldsets，
@@ -191,38 +185,6 @@ class CaseAdmin(FSMTransitionMixin, ModelAdmin):
             ).distinct()
 
         return queryset, use_distinct
-
-    def get_date_hierarchy_drilldown(self, year_lookup, month_lookup):
-        """Drill-down only on past dates."""
-
-        today = timezone.now().date()
-
-        if year_lookup is None and month_lookup is None:
-            # Past 3 years.
-            return (
-                datetime.date(y, 1, 1)
-                for y in range(today.year - 2, today.year + 1)
-            )
-
-        elif year_lookup is not None and month_lookup is None:
-            # Past months of selected year.
-            this_month = today.replace(day=1)
-            return (
-                month for month in (
-                    datetime.date(int(year_lookup), month, 1)
-                    for month in range(1, 13)
-                ) if month <= this_month
-            )
-
-        elif year_lookup is not None and month_lookup is not None:
-            # Past days of selected month.
-            days_in_month = calendar.monthrange(year_lookup, month_lookup)[1]
-            return (
-                day for day in (
-                    datetime.date(year_lookup, month_lookup, i + 1)
-                    for i in range(days_in_month)
-                ) if day <= today
-            )
 
 
 admin.site.register(Case, CaseAdmin)

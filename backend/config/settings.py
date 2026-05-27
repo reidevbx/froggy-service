@@ -12,6 +12,11 @@ import datetime
 
 from django.utils.translation import gettext_lazy as _
 
+# 注入 Django 4.0 已移除的別名（ugettext/force_text 等），相容無維護的第三方
+# 套件（如 django-fsm-admin 1.2.4）。須在任何 app 載入前執行。
+from config import compat
+compat.apply()
+
 ROOT_DIR = environ.Path(__file__) - 2
 
 # Load operating system environment variables and then prepare to use them
@@ -36,7 +41,6 @@ THIRD_PARTY_APPS = [
     'storages',
     'fsm_admin',
     'drf_yasg',
-    'django_admin_lightweight_date_hierarchy',
     'tagulous',
 ]
 
@@ -99,7 +103,7 @@ MANAGERS = ADMINS
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#databases
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'ENGINE': 'django.db.backends.postgresql',
         'NAME': env.str('POSTGRES_DB'),
         'USER': env.str('POSTGRES_USER'),
         'PASSWORD': env.str('POSTGRES_PASSWORD'),
@@ -121,9 +125,6 @@ LANGUAGE_CODE = 'zh-hant'
 
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#use-i18n
 USE_I18N = True
-
-# See: https://docs.djangoproject.com/en/dev/ref/settings/#use-l10n
-USE_L10N = True
 
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#use-tz
 USE_TZ = True

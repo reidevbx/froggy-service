@@ -28,7 +28,9 @@ from .models import (
     Region,
     Case,
 )
-from .schemas import vuetable_schema
+from drf_yasg.utils import swagger_auto_schema
+
+from .schemas import vuetable_parameters
 from .filters import ExcludeIDFilter, CaseRegionFilter, CaseTypeFilter
 from . import insights
 
@@ -85,7 +87,8 @@ class CaseViewSet(ModelViewSet):
         serializer.validated_data['mobile'] = user.mobile
         serializer.save()
 
-    @action(methods=['GET'], detail=False, schema=vuetable_schema)
+    @swagger_auto_schema(manual_parameters=vuetable_parameters)
+    @action(methods=['GET'], detail=False)
     def vuetable(self, request):
         queryset = self.queryset
 

@@ -16,21 +16,21 @@ Froggy Service 是市民陳情／案件管理系統（議員辦公室使用）�
 - **核心領域**：`Case` 案件模型 + django-fsm 狀態機（draft → arranged → closed/disapproved）
 - **部署**：Docker + Helm/K8s + GCP Cloud Build + GCS
 
-## 本機開發（Apple Silicon / arm64 注意事項）
+## 本機開發（Apple Silicon / arm64）
 
-此專案為 2019 年的舊專案，依賴多為 amd64-only，在 arm64 Mac 上需特別處理：
+後端現代化（Django 4.2 / Python 3.12 / psycopg3）後，**後端已可在 arm64 原生 build**，
+不再需要 amd64 cache image 與 Rosetta 模擬：
 
-- **不要用 `docker-compose up --build`**：`psycopg2-binary==2.8.6` 在 arm64 無 wheel、編譯失敗。
-  改用 `make pull-cache` 拉團隊預建的 amd64 image，透過 Rosetta 模擬執行。
-- **frontend 需 `platform: linux/amd64`**：`node-sass==4.13.1` 在 arm64 無 binary，
+- 後端：`docker-compose up --build` 即可原生 build（psycopg[binary] 有 arm64 wheel）。
+- **前端仍需 `platform: linux/amd64`**：`node-sass==4.13.1` 在 arm64 無 binary，
   node-gyp 編譯會失敗導致容器重啟迴圈。`docker-compose.yml` 已加此設定。
+  （此項待階段 2 前端現代化 node-sass→dart-sass 後可移除。）
 - 啟動前須先 `cp .env.example .env`。
 
 啟動流程：
 ```
 cp .env.example .env
-make pull-cache
-docker-compose up        # 不要加 --build
+docker-compose up --build
 ```
 
 服務入口：主站 http://localhost/、後端 http://localhost:8000/api/swagger/、
