@@ -16,7 +16,13 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       vue(),
-      VitePWA({ registerType: 'autoUpdate' })
+      VitePWA({
+        registerType: 'autoUpdate',
+        workbox: {
+          // 提高 precache 單檔上限（element-plus + highcharts 打包後 bundle 較大）
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
+        }
+      })
     ],
     resolve: {
       alias: {

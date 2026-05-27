@@ -1,12 +1,10 @@
-version: '3.4'
-
 volumes:
     postgres_data: {}
 
 services:
   redis:
     container_name: ${REDIS_HOST}
-    image: redis:4.0
+    image: redis:7-alpine
 
   backend:
     container_name: backend

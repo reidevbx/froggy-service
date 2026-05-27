@@ -27,8 +27,9 @@ frontend:
     pullPolicy: IfNotPresent
   livenessPath: /
   service:
-    port: 8080
-    targetPort: 8080
+    # 正式環境前端為 nginx image（監聽 80）；對外 service port 維持 80
+    port: 80
+    targetPort: 80
 
 ingress:
   staticIPName:

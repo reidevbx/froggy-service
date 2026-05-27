@@ -23,10 +23,10 @@ steps:
   waitFor: ['copy_env_file', 'pull_backend_cache']
 
 - id: build_frontend
-  name: 'docker/compose:1.24.1'
-  args: ['build', 'frontend']
-  env:
-  - 'FRONTEND_CACHE_IMAGE=${_FRONTEND_IMAGE}:${_CACHE_TAG}'
+  # 前端改用正式 multi-stage Dockerfile（Vite build → nginx），產出可部署 image
+  name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', '${_FRONTEND_IMAGE}:${_CACHE_TAG}',
+         '--cache-from', '${_FRONTEND_IMAGE}:${_CACHE_TAG}', './frontend']
   waitFor: ['copy_env_file', 'pull_frontend_cache']
 
 - id: run_containers
@@ -56,7 +56,8 @@ steps:
 
 - id: test_backend
   name: 'gcr.io/cloud-builders/docker'
-  args: ['exec', 'backend', 'python', 'manage.py', 'test', '--exclude-tag=mail']
+  # mail 測試已以 mock 隔離外部 SendGrid 呼叫，CI 可跑全部測試（不再 exclude）
+  args: ['exec', 'backend', 'python', 'manage.py', 'test']
   waitFor: ['wait_for_backend']
 
 substitutions:
