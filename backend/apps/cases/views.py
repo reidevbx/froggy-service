@@ -1,7 +1,5 @@
 import pickle
 from django.db.models import Q
-from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_page
 
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet, ViewSet
 from rest_framework.decorators import action
@@ -41,20 +39,12 @@ class RegionViewSet(ReadOnlyModelViewSet):
     permission_classes = []
     http_method_names = ['get']
 
-    @method_decorator(cache_page(60 * 60 * 24 * 14))
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)
-
 
 class TypeViewSet(ReadOnlyModelViewSet):
     queryset = Type.objects.all()
     serializer_class = TypeSerializer
     permission_classes = []
     http_method_names = ['get']
-
-    @method_decorator(cache_page(60 * 60 * 24 * 14))
-    def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)
 
 
 class CaseViewSet(ModelViewSet):
