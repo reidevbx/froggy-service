@@ -51,7 +51,9 @@
 ### 階段 1：後端現代化
 **目標：Python 3.8 → 3.12，Django 2.2 → 4.2 LTS（再評估 → 5.x）。**
 
-- [ ] 先換阻塞依賴：`raven` → `sentry-sdk`、`djwt` → `simplejwt`、`psycopg2` → `psycopg3`
+- [x] 先換阻塞依賴：`raven` → `sentry-sdk`（settings/wsgi/logging 改寫，DjangoIntegration 自動掛載）
+- [x] `djangorestframework-jwt`（已棄用）→ 移除，JWT 改為自包含實作（pyjwt + Django SECRET_KEY），行為一致
+- [ ] `psycopg2` → `psycopg3`：**延後至 Django 升級後**（Django 2.2 不支援 psycopg3，需 3.1+）
 - [ ] 拆除 `django-suit` 全家桶，admin 改用原生 + 現代主題
 - [ ] 逐版升級 Django：2.2 → 3.2 → 4.2（每跳一版跑全測試 + migration 檢查）
 - [ ] 修正棄用 API：`ugettext_lazy` → `gettext_lazy`、`url()` → `path()`、`force_text` 等

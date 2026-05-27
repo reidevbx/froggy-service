@@ -6,7 +6,7 @@ from apps.users.utils import jwt_encode_handler
 from apps.users.models import User
 
 
-logger = logging.getLogger('raven')
+logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):

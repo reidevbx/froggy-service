@@ -1,24 +1,26 @@
-import jwt
 import datetime
 
-from rest_framework_jwt.settings import api_settings
-from rest_framework_jwt.utils import jwt_get_secret_key
+import jwt
+from django.conf import settings
+
+
+# 原本透過已棄用的 djangorestframework-jwt 取得設定，
+# 現改為自包含實作：直接使用 pyjwt + Django SECRET_KEY。
+# 行為（payload 結構、過期時間、演算法）與原本一致。
+
+JWT_ALGORITHM = settings.JWT_AUTH.get('JWT_ALGORITHM', 'HS256')
 
 
 def jwt_payload_handler(user):
-
-    payload = {
+    return {
         'id': user.pk,
-        'exp': datetime.datetime.utcnow() + api_settings.JWT_EXPIRATION_DELTA,
+        'exp': datetime.datetime.utcnow() + settings.JWT_AUTH['JWT_EXPIRATION_DELTA'],
     }
-
-    return payload
 
 
 def jwt_encode_handler(payload):
-    key = api_settings.JWT_PRIVATE_KEY or jwt_get_secret_key(payload)
-    return jwt.encode(
-        payload,
-        key,
-        api_settings.JWT_ALGORITHM,
-    ).decode('utf-8')
+    token = jwt.encode(payload, settings.SECRET_KEY, algorithm=JWT_ALGORITHM)
+    # pyjwt >= 2.0 回傳 str，< 2.0 回傳 bytes；統一回傳 str
+    if isinstance(token, bytes):
+        return token.decode('utf-8')
+    return token

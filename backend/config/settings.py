@@ -38,7 +38,6 @@ THIRD_PARTY_APPS = [
     'suit_ckeditor',
     'fsm_admin',
     'drf_yasg',
-    'rest_framework_jwt',
     'django_admin_lightweight_date_hierarchy',
     'date_range_filter',
     'suit_dashboard',
@@ -292,24 +291,27 @@ CACHES = {
 }
 
 
-# RAVEN SENTRY CLIENT
+# SENTRY (sentry-sdk)
 # ------------------------------------------------------------------------------
-# See https://docs.sentry.io/clients/python/integrations/django/
-INSTALLED_APPS += ['raven.contrib.django.raven_compat']
-RAVEN_MIDDLEWARE = [
-    'raven.contrib.django.raven_compat.middleware.SentryResponseErrorIdMiddleware']
-MIDDLEWARE = RAVEN_MIDDLEWARE + MIDDLEWARE
+# See https://docs.sentry.io/platforms/python/integrations/django/
+SENTRY_DSN = env.str('SENTRY_DSN', default='')
+if SENTRY_DSN:
+    import sentry_sdk
+    from sentry_sdk.integrations.django import DjangoIntegration
 
-# Sentry Configuration
-# ------------------------------------------------------------------------------
-SENTRY_DSN = env.str('SENTRY_DSN')
-SENTRY_CLIENT = 'raven.contrib.django.raven_compat.DjangoClient'
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        integrations=[DjangoIntegration()],
+        # 預設只擷取 ERROR 以上，與原 raven 設定一致
+        send_default_pii=False,
+    )
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'root': {
         'level': 'WARNING',
-        'handlers': ['sentry'],
+        'handlers': ['console'],
     },
     'formatters': {
         'verbose': {
@@ -318,10 +320,6 @@ LOGGING = {
         },
     },
     'handlers': {
-        'sentry': {
-            'level': 'ERROR',
-            'class': 'raven.contrib.django.raven_compat.handlers.SentryHandler',
-        },
         'console': {
             'level': 'DEBUG',
             'class': 'logging.StreamHandler',
@@ -339,19 +337,9 @@ LOGGING = {
             'handlers': ['console'],
             'propagate': False,
         },
-        'raven': {
-            'level': 'DEBUG',
-            'handlers': ['console'],
-            'propagate': False,
-        },
-        'sentry.errors': {
-            'level': 'DEBUG',
-            'handlers': ['console'],
-            'propagate': False,
-        },
         'django.security.DisallowedHost': {
             'level': 'ERROR',
-            'handlers': ['console', 'sentry'],
+            'handlers': ['console'],
             'propagate': False,
         },
         'django.request': {
@@ -365,10 +353,6 @@ LOGGING = {
             'propagate': True,
         },
     },
-}
-
-RAVEN_CONFIG = {
-    'DSN': SENTRY_DSN,
 }
 
 # INITIAL DATA
