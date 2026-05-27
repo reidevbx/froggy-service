@@ -68,16 +68,34 @@
 
 **驗收：** 後端全測試通過；OpenAPI 契約與階段 0 snapshot 一致；arm64 原生啟動。
 
-### 階段 2：前端現代化
+### 階段 2：前端現代化（進行中 — 基礎骨架已建立，組件遷移待續）
 **目標：Vue 2.5 → Vue 3，Element UI → Element Plus，Node 10 → 20 LTS。**
 
-- [ ] Node 升級 + `node-sass` → `sass`；移除 CDN externals 改正常打包
-- [ ] 用 Vue 3 migration build 漸進遷移；`vue-cli` 評估換 Vite
-- [ ] Vuex → 評估維持或遷 Pinia
-- [ ] Element UI → Element Plus（API 有差異，逐組件改）
-- [ ] 周邊套件升級：`axios` 0.18 → 1.x、`vue-router` 3 → 4、移除 `raven`/`vue-raven` 改 `@sentry/vue`
+**已完成（建置基礎骨架）：**
+- [x] `package.json` 改寫至 Vue 3 生態：vue 3.4、vue-router 4、vuex 4、
+  element-plus、axios 1.x、@sentry/vue、vue-gtag、vue3-lazyload、vue3-carousel、
+  @fortawesome 6/3、`node-sass` → `sass`（dart-sass）
+- [x] build 鏈 `@vue/cli` → **Vite**（`vite.config.js`、根目錄 `index.html`）；
+  移除 production CDN externals
+- [x] `src/main.js` 改寫為 Vue 3 `createApp` API（plugin 註冊、globalProperties、
+  環境變數 `VUE_APP_*` → `VITE_*`）
+
+**待完成（19 個組件逐一遷移，高風險、無測試安全網）：**
+- [ ] 逐組件由 Element UI → Element Plus（el-* 元件 API 有差異）
+- [ ] `vue-tables-2`（CaseList.vue 的 ServerTable）：依賴 Vue 2 event bus
+  `Event.$on/$off`（Vue 3 已移除），需改用替代表格方案或自訂分頁
+- [ ] `vue-carousel` → `vue3-carousel`（CarouselCards.vue，API 不同）
+- [ ] `vue-uuid` → vue3 用法（InputCase.vue 的 `this.$uuid.v1()`）
+- [ ] 各組件的 `$refs`、`v-model`、slot、事件等 Vue 2→3 破壞性語法調整
+- [ ] `docker-compose.yml` 前端 image 換成新 Node + 移除 `platform: linux/amd64`
+  （dart-sass 解決 arm64 後即可移除）
+- [ ] 建前端 E2E/煙霧測試作安全網（目前前端 0 測試）
 
 **驗收：** 前端 E2E 測試通過；UI 行為與遷移前一致。
+
+> ⚠️ **狀態說明**：前端為 19 組件、深度耦合 Vue 2-only API（event bus、Vue.use、
+> `$refs` 表格控制）的完整重寫，且無測試安全網。基礎骨架已就緒，但組件層級的
+> 遷移與逐一手動驗證工作量大，須分批進行，不宜一次性無驗證地推完。
 
 ### 階段 3：資源去 GCS 化
 - [ ] 取得原始素材（圖片 / 字型 Aura / 主題曲），或替換為可用素材

@@ -1,62 +1,57 @@
-import Vue from 'vue'
-import store from '@/store'
-import router from '@/router'
+import { createApp } from 'vue'
 import axios from 'axios'
-import VueAxios from 'vue-axios'
-import UUID from 'vue-uuid'
-import VueAnalytics from 'vue-analytics'
-import VueRaven from 'vue-raven'
-import ElementUI from 'element-ui'
-import locale from 'element-ui/lib/locale/lang/zh-TW'
-import 'element-ui/lib/theme-chalk/index.css'
-import 'element-ui/lib/theme-chalk/display.css'
-import App from '@/App.vue'
 import moment from 'moment'
-import VueLazyload from 'vue-lazyload'
-import { ServerTable } from 'vue-tables-2'
+
+import ElementPlus from 'element-plus'
+import zhTw from 'element-plus/es/locale/lang/zh-tw'
+import 'element-plus/dist/index.css'
+
+import VueLazyload from 'vue3-lazyload'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { faAngleDoubleDown, faHome, faVolumeUp, faVolumeOff } from '@fortawesome/free-solid-svg-icons'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
+import store from '@/store'
+import router from '@/router'
+import App from '@/App.vue'
+
 axios.defaults.xsrfCookieName = 'csrftoken'
 axios.defaults.xsrfHeaderName = 'X-CSRFToken'
-window.axios = require('axios')
+window.axios = axios
 window.router = router
 
-Vue.config.productionTip = false
-Vue.prototype.$moment = moment
+library.add(faAngleDoubleDown, faGithub, faHome, faVolumeUp, faVolumeOff)
 
-library.add([faAngleDoubleDown, faGithub, faHome, faVolumeUp, faVolumeOff])
-Vue.component('font-awesome-icon', FontAwesomeIcon)
+const app = createApp(App)
 
-Vue.use(VueAxios, axios)
-Vue.use(UUID)
-Vue.use(ServerTable)
-Vue.use(ElementUI, { locale })
+// Vue 3 改用 app.config.globalProperties 取代 Vue.prototype
+app.config.globalProperties.$axios = axios
+app.config.globalProperties.$http = axios
+app.config.globalProperties.$moment = moment
 
-Vue.use(VueLazyload, {
-  preLoad: 1.3,
-  // error: 'https://cdn0.iconfinder.com/data/icons/shift-free/32/Error-128.png',
-  loading: require('@/assets/images/loading.gif'),
+app.component('font-awesome-icon', FontAwesomeIcon)
+
+app.use(store)
+app.use(router)
+app.use(ElementPlus, { locale: zhTw })
+app.use(VueLazyload, {
+  loading: new URL('@/assets/images/loading.gif', import.meta.url).href,
   attempt: 1
 })
 
-// Sentry for logging frontend errors
-if (process.env.NODE_ENV === 'production' && process.env.VUE_APP_SENTRY_PUBLIC_DSN) {
-  Vue.use(VueRaven, { dsn: process.env.VUE_APP_SENTRY_PUBLIC_DSN })
-}
-
-// more info: https://github.com/MatteoGabriele/vue-analytics
-if (process.env.NODE_ENV === 'production' && process.env.VUE_APP_GOOGLE_ANALYTICS) {
-  Vue.use(VueAnalytics, {
-    id: process.env.VUE_APP_GOOGLE_ANALYTICS,
-    router
+// Sentry：vue-raven → @sentry/vue（Vite 環境變數改用 VITE_ 前綴）
+if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_PUBLIC_DSN) {
+  import('@sentry/vue').then((Sentry) => {
+    Sentry.init({ app, dsn: import.meta.env.VITE_SENTRY_PUBLIC_DSN })
   })
 }
 
-new Vue({
-  router,
-  store,
-  render: h => h(App)
-}).$mount('#app')
+// Google Analytics：vue-analytics → vue-gtag
+if (import.meta.env.PROD && import.meta.env.VITE_GOOGLE_ANALYTICS) {
+  import('vue-gtag').then(({ default: VueGtag }) => {
+    app.use(VueGtag, { config: { id: import.meta.env.VITE_GOOGLE_ANALYTICS } }, router)
+  })
+}
+
+app.mount('#app')

@@ -2,98 +2,46 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "serve": "npm i && vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint",
-    "test:unit": "vue-cli-service test:unit"
+    "dev": "vite",
+    "serve": "vite --host 0.0.0.0 --port 8080",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.js"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^1.2.12",
-    "@fortawesome/free-brands-svg-icons": "^5.7.2",
-    "@fortawesome/free-solid-svg-icons": "^5.6.3",
-    "@fortawesome/vue-fontawesome": "^0.1.5",
-    "axios": "^0.18.0",
-    "babel-polyfill": "^6.26.0",
-    "compressorjs": "^1.0.3",
+    "@fortawesome/fontawesome-svg-core": "^6.6.0",
+    "@fortawesome/free-brands-svg-icons": "^6.6.0",
+    "@fortawesome/free-solid-svg-icons": "^6.6.0",
+    "@fortawesome/vue-fontawesome": "^3.0.8",
+    "@sentry/vue": "^8.35.0",
+    "axios": "^1.7.7",
+    "compressorjs": "^1.2.1",
     "detect-inapp": "^1.4.0",
-    "element-ui": "^2.4.11",
-    "highcharts": "^8.0.4",
-    "i": "^0.3.6",
-    "mobile-detect": "^1.4.3",
-    "moment": "^2.23.0",
-    "npm": "^6.6.0",
-    "popper.js": "^1.14.6",
-    "vue": "^2.5.17",
-    "vue-analytics": "^5.16.0",
-    "vue-axios": "^2.1.4",
-    "vue-carousel": "^0.18.0",
-    "vue-lazyload": "^1.2.6",
-    "vue-raven": "^1.0.0",
-    "vue-router": "^3.0.1",
-    "vue-tables-2": "^1.4.70",
-    "vue-uuid": "^1.1.1",
-    "vuex": "^3.0.1"
+    "element-plus": "^2.8.6",
+    "highcharts": "^11.4.8",
+    "mobile-detect": "^1.4.5",
+    "moment": "^2.30.1",
+    "vue": "^3.4.38",
+    "vue-gtag": "^2.0.1",
+    "vue-router": "^4.4.5",
+    "vue-uuid": "^3.0.0",
+    "vue3-carousel": "^0.3.3",
+    "vue3-lazyload": "^0.3.8",
+    "vuex": "^4.1.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "^3.0.1",
-    "@vue/cli-plugin-eslint": "^3.0.1",
-    "@vue/cli-plugin-pwa": "^3.0.1",
-    "@vue/cli-plugin-unit-jest": "^3.4.0",
-    "@vue/cli-service": "^3.0.1",
-    "@vue/eslint-config-standard": "^3.0.1",
-    "@vue/test-utils": "^1.0.0-beta.24",
-    "babel-core": "^6.26.3",
-    "babel-jest": "^23.4.2",
-    "compression-webpack-plugin": "^2.0.0",
-    "node-sass": "^4.9.3",
-    "sass-loader": "^7.1.0",
-    "vue-template-compiler": "^2.5.17"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "@vue/standard"
-    ],
-    "rules": {},
-    "parserOptions": {
-      "parser": "babel-eslint"
-    }
-  },
-  "postcss": {
-    "plugins": {
-      "autoprefixer": {}
-    }
+    "@vitejs/plugin-vue": "^5.1.4",
+    "eslint": "^8.57.0",
+    "eslint-plugin-vue": "^9.28.0",
+    "sass": "^1.80.4",
+    "vite": "^5.4.10",
+    "vite-plugin-pwa": "^0.20.5"
   },
   "browserslist": [
     "> 1%",
     "last 2 versions",
-    "not ie <= 8"
-  ],
-  "jest": {
-    "moduleFileExtensions": [
-      "js",
-      "jsx",
-      "json",
-      "vue"
-    ],
-    "transform": {
-      "^.+\\.vue$": "vue-jest",
-      ".+\\.(css|styl|less|sass|scss|png|jpg|ttf|woff|woff2)$": "jest-transform-stub",
-      "^.+\\.jsx?$": "babel-jest"
-    },
-    "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/src/$1"
-    },
-    "snapshotSerializers": [
-      "jest-serializer-vue"
-    ],
-    "testMatch": [
-      "<rootDir>/(tests/unit/**/*.spec.(js|jsx|ts|tsx)|**/__tests__/*.(js|jsx|ts|tsx))"
-    ]
-  }
+    "not dead"
+  ]
 }
