@@ -9,7 +9,7 @@
         <el-row type="flex" class="category-content-row1">
           <el-col :xs="24" :sm="12">
             <transition name="person-slide-fade">
-              <img v-show="category.interface" class="category-content-namebar category-content-progress" src="https://storage.googleapis.com/froggy-service/frontend/images/dialog/category/namebar.png">
+              <img v-show="category.interface" class="category-content-namebar category-content-progress" :src="$assetBase + '/images/dialog/category/namebar.png'">
             </transition>
           </el-col>
           <el-col :sm="12">
@@ -18,7 +18,7 @@
         <el-row type="flex" justify="center" class="category-content-row2">
             <el-col :sm="12" class="category-content-person">
               <transition name="person-slide-fade">
-                <img v-show="category.avatar" src="https://storage.googleapis.com/froggy-service/frontend/images/dialog/category/person.png">
+                <img v-show="category.avatar" :src="$assetBase + '/images/dialog/category/person.png'">
               </transition>
             </el-col>
             <el-col :xs="24" :sm="12">
@@ -27,11 +27,11 @@
                   <img class="category-content-froggy-bottom" :src="this.images.FROGGY_BOTTOM">
                   <img class="category-content-froggy normal-froggy" v-show="!hitted&&!waving" :src="this.images.FROGGY">
                   <img class="category-content-froggy flip" v-show="hitted" :src="this.images.FROGGY_HITTED">
-                  <img class="category-content-froggy" v-show="waving" src="https://storage.googleapis.com/froggy-service/frontend/assets/froggy_wave.gif">
+                  <img class="category-content-froggy" v-show="waving" :src="$assetBase + '/assets/froggy_wave.gif'">
                 </div>
               </transition>
               <transition name="froggy-slide-fade">
-                <img v-show="category.interface" class="category-content-progress" src="https://storage.googleapis.com/froggy-service/frontend/images/dialog/category/progress.png">
+                <img v-show="category.interface" class="category-content-progress" :src="$assetBase + '/images/dialog/category/progress.png'">
               </transition>
             </el-col>
         </el-row>
@@ -130,8 +130,8 @@
             <div v-show="form.interface" class="form-footer">
               <img style="width:55%;right:6vw;" :class="{ 'validate-error-animation' : validateFail }" :src="this.images.FROGGY" >
               <transition name="fade" mode="in-out">
-                <img key="33" v-if="progressState" class="progress-bar" src="https://storage.googleapis.com/froggy-service/frontend/images/dialog/input/progress33.png" >
-                <img key="66" v-else class="progress-bar" src="https://storage.googleapis.com/froggy-service/frontend/images/dialog/input/progress66.png" >
+                <img key="33" v-if="progressState" class="progress-bar" :src="$assetBase + '/images/dialog/input/progress33.png'" >
+                <img key="66" v-else class="progress-bar" :src="$assetBase + '/images/dialog/input/progress66.png'" >
               </transition>
             </div>
           </transition>
@@ -493,7 +493,7 @@ export default {
 .bg-logo {
   opacity: 0.3;
   text-align: center;
-  background-image: url("https://storage.googleapis.com/froggy-service/frontend/images/dialog/input/logo.png");
+  background-image: url("#{$asset-base}/images/dialog/input/logo.png");
   background-repeat: no-repeat;
   background-size: 100% auto;
   background-position: center;

@@ -10,7 +10,7 @@ const store = createStore({
     header: { Authorization: 'Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b' },
     jwt: {},
     currentTime: '',
-    storageDomain: 'https://storage.googleapis.com/froggy-service/frontend/images/',
+    storageDomain: __ASSET_BASE__ + '/images/',
     redirectTo: null,
     firstVisit: false,
     isLoadingTable: false,

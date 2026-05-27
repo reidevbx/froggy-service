@@ -6,7 +6,7 @@
           src=""
           alt=""
           :src="
-            `https://storage.googleapis.com/froggy-service/frontend/images/about/froggy_report_${froggy_imgs.urls[i]}.png`
+            $assetBase + `/images/about/froggy_report_${froggy_imgs.urls[i]}.png`
           "
         />
       </div>
@@ -18,7 +18,7 @@
       >
         <img
           class="card-logo"
-          src="https://storage.googleapis.com/froggy-service/frontend/images/about/card_logo.png"
+          :src="$assetBase + '/images/about/card_logo.png'"
           alt=""
         />
         <div class="card-content">

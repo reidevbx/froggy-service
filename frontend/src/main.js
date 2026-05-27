@@ -15,6 +15,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import store from '@/store'
 import router from '@/router'
 import App from '@/App.vue'
+import { ASSET_BASE } from '@/config'
 
 axios.defaults.xsrfCookieName = 'csrftoken'
 axios.defaults.xsrfHeaderName = 'X-CSRFToken'
@@ -29,6 +30,8 @@ const app = createApp(App)
 app.config.globalProperties.$axios = axios
 app.config.globalProperties.$http = axios
 app.config.globalProperties.$moment = moment
+// 靜態資源 base（template 用 $assetBase，JS 用 config.js 的 ASSET_BASE）
+app.config.globalProperties.$assetBase = ASSET_BASE
 
 app.component('font-awesome-icon', FontAwesomeIcon)
 

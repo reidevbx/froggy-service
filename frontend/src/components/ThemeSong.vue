@@ -12,7 +12,7 @@ export default {
   data: () => ({
     play: false,
     interacted: false,
-    audio: new Audio('https://storage.googleapis.com/froggy-service/frontend/assets/theme_song.mp3')
+    audio: new Audio(__ASSET_BASE__ + '/assets/theme_song.mp3')
   }),
   created () {
     this.audio.volume = 0.01

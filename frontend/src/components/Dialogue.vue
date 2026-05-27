@@ -54,9 +54,9 @@ export default {
       isShowBtnBar: false,
       windowWidth: window.innerWidth,
       froggyImageStorageUrl:
-        "https://storage.googleapis.com/froggy-service/frontend/images/froggy/",
+        __ASSET_BASE__ + "/images/froggy/",
       logoUrl:
-        "https://storage.googleapis.com/froggy-service/frontend/images/intro.png",
+        __ASSET_BASE__ + "/images/intro.png",
       successMessage: [
         "好的，沒問題！我已經發了一封確認信到你的Email裡，然後我們會用最快的速度為你服務！"
       ],
@@ -201,8 +201,8 @@ export default {
     },
     reportArrowImg: function() {
       if (this.windowWidth >= 768) {
-        return "https://storage.googleapis.com/froggy-service/frontend/images/report_arrow_lg.png";
-      } else return "https://storage.googleapis.com/froggy-service/frontend/images/report_arrow_sm.png";
+        return __ASSET_BASE__ + "/images/report_arrow_lg.png";
+      } else return __ASSET_BASE__ + "/images/report_arrow_sm.png";
     },
     marqueeStr: function() {
       let message = "";
@@ -247,7 +247,7 @@ export default {
 
 @font-face
   font-family: 'aura'
-  src: url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.woff2') format('woff2'), url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.woff') format('woff'), url('https://froggy-service.storage.googleapis.com/frontend/assets/Aura.ttf') format('opentype')
+  src: url('#{$asset-base}/assets/Aura.woff2') format('woff2'), url('#{$asset-base}/assets/Aura.woff') format('woff'), url('#{$asset-base}/assets/Aura.ttf') format('opentype')
 
 .page1
   background-image: linear-gradient(#EFCACD, #DE8F95, #C480A2, #B69FC6, #A2CEE5, #FFFFFF)

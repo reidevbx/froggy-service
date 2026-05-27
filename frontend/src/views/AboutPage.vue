@@ -32,7 +32,7 @@ export default {
 .upper-block-bkg
   height: 100px
   width: 100%
-  background-image: url('https://storage.googleapis.com/froggy-service/frontend/images/cases/case-logo.png'), linear-gradient(to right, #63B8B7, #3FA8BC, #5676AC, #7F5596, #BB4577)
+  background-image: url('#{$asset-base}/images/cases/case-logo.png'), linear-gradient(to right, #63B8B7, #3FA8BC, #5676AC, #7F5596, #BB4577)
   background-position: top right, center
   background-size: auto 100%, 100%
   background-repeat: no-repeat, no-repeat

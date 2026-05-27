@@ -51,7 +51,7 @@
             <el-col class="hidden-xs-only" :span="8" :offset="1">
               <img
                 class="froggyServantImg"
-                src="https://storage.googleapis.com/froggy-service/frontend/images/about/g2-2_s_center.png"
+                :src="$assetBase + '/images/about/g2-2_s_center.png'"
               />
             </el-col>
           </el-row>
@@ -65,7 +65,7 @@
               <img
                 id="report"
                 class="report-logo"
-                src="https://storage.googleapis.com/froggy-service/frontend/images/about/report_logo.png"
+                :src="$assetBase + '/images/about/report_logo.png'"
                 alt="report-logo"
               />
               <span>
@@ -85,7 +85,7 @@
               <img
                 v-if="isSmall"
                 class="report-flowchart"
-                src="https://storage.googleapis.com/froggy-service/frontend/images/about/workflow.svg"
+                :src="$assetBase + '/images/about/workflow.svg'"
                 alt=""
               />
               <br />
@@ -147,7 +147,7 @@
               </div>
               <a class="randomcase" @click="randomCase">
                 <img
-                  src="https://storage.googleapis.com/froggy-service/frontend/images/about/icon_change.png"
+                  :src="$assetBase + '/images/about/icon_change.png'"
                   alt="change-icon"
                 />
               </a>
@@ -272,11 +272,11 @@ export default {
         "不要再點了，上面我說的話好好看！"
       ],
       froggyservantUrl:
-        "https://storage.googleapis.com/froggy-service/frontend/images/about/froggy_servant.png",
+        __ASSET_BASE__ + "/images/about/froggy_servant.png",
       froggyAboutUrl:
         "https://storage.cloud.google.com/froggy-service/frontend/images/about/g2-2_s_center.png",
       froggySignUrl:
-        "https://storage.googleapis.com/froggy-service/frontend/images/about/froggy_sign_s.png"
+        __ASSET_BASE__ + "/images/about/froggy_sign_s.png"
     };
   },
   mounted() {
