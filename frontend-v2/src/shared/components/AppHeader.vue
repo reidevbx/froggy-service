@@ -6,7 +6,7 @@ import { RouterLink } from 'vue-router'
 
 <template>
   <header
-    class="sticky top-0 z-20 backdrop-blur-md bg-white/30 border-b border-white/40"
+    class="sticky top-0 z-20 backdrop-blur-md bg-white/70 border-b border-white/60 shadow-sm"
   >
     <nav class="max-w-5xl mx-auto flex items-center justify-between px-4 py-3">
       <RouterLink
@@ -16,10 +16,31 @@ import { RouterLink } from 'vue-router'
         選服魔鏡號
       </RouterLink>
       <div class="flex items-center gap-1 sm:gap-2">
-        <UButton to="/home" variant="ghost" color="neutral" size="sm">首頁</UButton>
-        <UButton to="/cases" variant="ghost" color="neutral" size="sm">案件列表</UButton>
+        <UButton
+          to="/home"
+          variant="ghost"
+          size="sm"
+          :ui="{ base: 'text-neutral-800 hover:text-primary-700 hover:bg-white/60 font-medium' }"
+        >
+          首頁
+        </UButton>
+        <UButton
+          to="/cases"
+          variant="ghost"
+          size="sm"
+          :ui="{ base: 'text-neutral-800 hover:text-primary-700 hover:bg-white/60 font-medium' }"
+        >
+          案件列表
+        </UButton>
         <UButton to="/create" variant="solid" color="primary" size="sm">我需要服務</UButton>
-        <UButton to="/about" variant="ghost" color="neutral" size="sm">關於</UButton>
+        <UButton
+          to="/about"
+          variant="ghost"
+          size="sm"
+          :ui="{ base: 'text-neutral-800 hover:text-primary-700 hover:bg-white/60 font-medium' }"
+        >
+          關於
+        </UButton>
       </div>
     </nav>
   </header>

@@ -77,7 +77,12 @@ onMounted(() => {
           <UButton to="/create" color="primary" size="lg" icon="i-lucide-send">
             我需要服務
           </UButton>
-          <UButton to="/cases" color="primary" variant="outline" size="lg" icon="i-lucide-list">
+          <UButton
+            to="/cases"
+            size="lg"
+            icon="i-lucide-list"
+            :ui="{ base: 'bg-white/90 hover:bg-white text-primary-700 hover:text-primary-800 ring-1 ring-white/80 hover:ring-primary-200 shadow-sm' }"
+          >
             看看其他人在問什麼
           </UButton>
         </div>
