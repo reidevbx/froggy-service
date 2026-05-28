@@ -17,6 +17,15 @@ export default {
     inLineApp: false
   }),
   created () {
+    // 缺圖（如已關閉的 GCS 素材 403）時隱藏 <img>，避免破圖 icon。
+    // capture 階段全域攔截，涵蓋所有現有與未來的圖片。
+    window.addEventListener('error', (e) => {
+      const el = e.target
+      if (el && el.tagName === 'IMG') {
+        el.style.visibility = 'hidden'
+      }
+    }, true)
+
     const inapp = new InApp(navigator.userAgent || navigator.vendor || window.opera)
     this.ismobile = inapp.isMobile
     if (inapp.ua.indexOf('Edge') > -1) {

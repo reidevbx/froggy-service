@@ -384,17 +384,30 @@ export default {
   width: 100%
   height: 100%
 
+// el-row 在欄向（column）排列時，el-col 的 grid flex-basis（span 對應寬度）
+// 會被當成高度，導致三個 :span=22 的欄橫向錯位。改為各欄滿寬、自動高度、
+// 不依 grid basis 撐高，讓搜尋列／篩選列／表格由上而下堆疊。
 .el-col
-  height: 100%
+  flex: 0 0 auto
+  width: 100%
+  max-width: 100%
+  height: auto
   display: flex
+  // 欄本身在 row-table（欄向）內由上而下堆疊；欄內元素（搜尋框＋按鈕、
+  // 一排可換行的篩選標籤）仍維持橫向排列，故 flex-direction 用預設 row。
+  flex-direction: row
+  flex-wrap: wrap
   align-items: center
   justify-content: center
-  .VueTables
-    width: 100%
 
 .row-table
   flex: $flex_mainContentPart
   flex-direction: column
+  // el-row 預設 flex-wrap: wrap；欄向容器一旦換行會把後續欄擠成「側邊新欄」，
+  // 造成搜尋／篩選／表格橫向錯位。強制 nowrap 讓三者單純由上而下堆疊。
+  flex-wrap: nowrap
+  align-items: center
+  justify-content: flex-start
   max-height: 80vh
   @media screen and (max-width: $break_small)
     flex: 8
