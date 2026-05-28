@@ -1,6 +1,6 @@
 from django.conf.urls.static import static
 from django.conf import settings
-from django.urls import path
+from django.urls import path, re_path
 from django.contrib import admin
 from django.conf.urls import include
 from rest_framework import permissions
@@ -30,6 +30,9 @@ urlpatterns = [
     path('api/', include(api.urls)),
     path('api-auth/', include('rest_framework.urls', namespace='rest_framework')),
     path('api/swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger'),
+    # OpenAPI schema：供 frontend-v2 的 openapi-typescript 自動生成 TS 型別使用。
+    # drf-yasg 透過 URL pattern 的 (?P<format>\.json|\.yaml) capture 決定輸出格式。
+    re_path(r'^api/swagger(?P<format>\.json|\.yaml)$', schema_view.without_ui(cache_timeout=0), name='schema-raw'),
 ]
 
 if settings.DEBUG:
