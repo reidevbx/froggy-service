@@ -138,21 +138,21 @@ onMounted(() => {
               了解更多
             </UButton>
           </div>
-          <ul class="space-y-3 text-sm">
+          <ul class="space-y-3 text-sm text-neutral-800 [&_strong]:text-primary-800 [&_strong]:font-bold">
             <li class="flex items-start gap-2">
-              <UIcon name="i-lucide-eye" class="size-5 text-primary-600 shrink-0 mt-0.5" />
+              <UIcon name="i-lucide-eye" class="size-5 text-primary-700 shrink-0 mt-0.5" />
               <span><strong>公開透明</strong>：所有案件去除隱私後公開呈現</span>
             </li>
             <li class="flex items-start gap-2">
-              <UIcon name="i-lucide-shield-check" class="size-5 text-primary-600 shrink-0 mt-0.5" />
+              <UIcon name="i-lucide-shield-check" class="size-5 text-primary-700 shrink-0 mt-0.5" />
               <span><strong>隱私處理</strong>：個資不會與第三方共享</span>
             </li>
             <li class="flex items-start gap-2">
-              <UIcon name="i-lucide-clock" class="size-5 text-primary-600 shrink-0 mt-0.5" />
+              <UIcon name="i-lucide-clock" class="size-5 text-primary-700 shrink-0 mt-0.5" />
               <span><strong>追蹤回覆</strong>：每件案件均有處理進度紀錄</span>
             </li>
             <li class="flex items-start gap-2">
-              <UIcon name="i-lucide-map-pin" class="size-5 text-primary-600 shrink-0 mt-0.5" />
+              <UIcon name="i-lucide-map-pin" class="size-5 text-primary-700 shrink-0 mt-0.5" />
               <span><strong>台北市民專屬</strong>：與台北市政相關的服務需求</span>
             </li>
           </ul>
