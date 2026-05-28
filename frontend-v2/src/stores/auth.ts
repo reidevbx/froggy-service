@@ -1,21 +1,42 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import type { User } from 'firebase/auth'
+import { useLocalStorage } from '@vueuse/core'
 
-// Pinia 3 setup style。
-// Firebase Auth 實際初始化交給 useFirebaseAuth composable（待 case-create 階段補上）。
+/**
+ * 認證狀態：
+ *   - user：Firebase user 物件（含 phoneNumber 等）
+ *   - jwt：後端發給的 JWT（與舊版相同的 token_auth 流程換來，存 localStorage 跨頁保留）
+ *   - phoneNumber：使用者完成認證的手機（顯示用）
+ *
+ * api/client.ts 的 interceptor 會自動帶 jwt 到 Authorization header。
+ */
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
-  const isAuthenticated = computed(() => user.value !== null)
+  const jwt = useLocalStorage<string | null>('froggy_jwt', null)
+  const phoneNumber = useLocalStorage<string | null>('froggy_phone', null)
+
+  const isAuthenticated = computed(() => !!jwt.value)
 
   function setUser(u: User | null) {
     user.value = u
+    if (u?.phoneNumber) phoneNumber.value = u.phoneNumber
   }
 
-  async function getIdToken(): Promise<string | null> {
-    if (!user.value) return null
-    return user.value.getIdToken()
+  function setJwt(token: string | null) {
+    jwt.value = token
   }
 
-  return { user, isAuthenticated, setUser, getIdToken }
+  function signOut() {
+    jwt.value = null
+    phoneNumber.value = null
+    user.value = null
+  }
+
+  /** 給 api/client.ts interceptor 用：取得當前 JWT。 */
+  function getJwt(): string | null {
+    return jwt.value
+  }
+
+  return { user, jwt, phoneNumber, isAuthenticated, setUser, setJwt, getJwt, signOut }
 })

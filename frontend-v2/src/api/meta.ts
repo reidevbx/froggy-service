@@ -13,8 +13,9 @@ export interface Region {
 }
 
 export interface Marquee {
-  id: number
-  content: string
+  message: string
+  order: number
+  display: boolean
 }
 
 export async function listTypes(): Promise<CaseType[]> {

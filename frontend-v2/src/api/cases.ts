@@ -54,3 +54,22 @@ export async function getCase(id: number): Promise<CaseDetail> {
   const { data } = await apiClient.get<CaseDetail>(`/cases/${id}`)
   return data
 }
+
+// 建立案件：需先完成手機認證取得 JWT，由 apiClient interceptor 自動帶上。
+// 與舊版 endpoint / payload 完全相容（沿用 /api/cases POST）。
+export interface CreateCasePayload {
+  uuid: string
+  type: number
+  username: string
+  email: string
+  address: string
+  region: number
+  title: string
+  content: string
+  location: string
+}
+
+export async function createCase(payload: CreateCasePayload): Promise<{ id: number }> {
+  const { data } = await apiClient.post<{ id: number }>('/cases', payload)
+  return data
+}
