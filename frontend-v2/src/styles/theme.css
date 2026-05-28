@@ -1,0 +1,56 @@
+/**
+ * 全域樣式入口。
+ * 順序：Tailwind 4 → Nuxt UI → 自訂 @theme tokens → 自訂 utility。
+ * Nuxt UI 會讀 Tailwind 色票（froggy-pink）作為語意色 primary 的色階。
+ */
+
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme static {
+  /* 品牌色：呱吉粉紅（沿用舊版 .tagSelected #dc5f84 與 logo 漸層末段 #BB4577） */
+  --color-froggy-pink-50: #fdf2f5;
+  --color-froggy-pink-100: #fce7ed;
+  --color-froggy-pink-200: #f9cfdb;
+  --color-froggy-pink-300: #f4a5b9;
+  --color-froggy-pink-400: #eb7493;
+  --color-froggy-pink-500: #dc5f84;
+  --color-froggy-pink-600: #bb4577;
+  --color-froggy-pink-700: #9a3661;
+  --color-froggy-pink-800: #7a2a4c;
+  --color-froggy-pink-900: #5c1f39;
+  --color-froggy-pink-950: #3a1325;
+
+  /* 字體 stack：Aura 為品牌字（取回後放 src/assets/fonts/，由 @font-face 載入） */
+  --font-display: 'Aura', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  --font-sans: 'PingFang TC', 'Noto Sans TC', sans-serif;
+
+  /* 額外斷點：呱吉手機常用 480 以下密度判斷 */
+  --breakpoint-xs: 480px;
+}
+
+/* 呱吉專屬漸層：首頁與案件列表背景共用 */
+@utility bg-froggy-gradient {
+  background-image: linear-gradient(
+    #efcacd,
+    #de8f95,
+    #c480a2,
+    #b69fc6,
+    #a2cee5,
+    #ffffff
+  );
+}
+
+/* 預留：Aura 字型載入（檔案放 src/assets/fonts/Aura.woff2 後解除註解）
+@font-face {
+  font-family: 'Aura';
+  src: url('@/assets/fonts/Aura.woff2') format('woff2');
+  font-display: swap;
+}
+*/
+
+html,
+body,
+#app {
+  height: 100%;
+}

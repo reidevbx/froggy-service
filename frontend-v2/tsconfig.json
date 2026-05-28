@@ -1,0 +1,38 @@
+{
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
+  "exclude": ["src/**/__tests__/*", "node_modules", "dist"],
+  "compilerOptions": {
+    // Vite 8 / Oxc 對 tsconfig `extends` 名稱解析在 pnpm 環境會 fail（vitejs/vite#21852），
+    // 這裡直接內聯 @vue/tsconfig 的內容，不再透過 extends。
+
+    /* 模組系統與 Vue 3 / Vite 8 對齊 */
+    "target": "ESNext",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+
+    /* strict 與品質規則 */
+    "strict": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "useDefineForClassFields": true,
+
+    /* path alias */
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}

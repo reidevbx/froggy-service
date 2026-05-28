@@ -1,0 +1,35 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.local
+.vite
+
+# pnpm 在 docker container 內無 $HOME 寫入權限時會把 store 寫到工作目錄
+.pnpm-store/
+
+# TypeScript build info（composite project / incremental build）
+*.tsbuildinfo
+
+# Nuxt UI Vite plugin 自動生成的 auto-import 型別檔（每次 dev/build 重生）
+auto-imports.d.ts
+components.d.ts
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

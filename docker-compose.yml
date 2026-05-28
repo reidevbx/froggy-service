@@ -1,5 +1,6 @@
 volumes:
     postgres_data: {}
+    frontend_v2_pnpm_store: {}
 
 services:
   redis:
@@ -42,6 +43,27 @@ services:
     restart: on-failure
     ports:
       - "8080:8080"
+
+  # 新世代前端（並行開發中，見 frontend-v2/REWRITE_SPEC.md）。
+  # 本機開發直接連 http://localhost:8081；正式上線後改由 nginx /v2/ 分流。
+  # 用 node:22-alpine 以滿足 ESLint 10 / Firebase 12 對 Node >=20.19 的需求。
+  frontend-v2:
+    container_name: frontend-v2
+    image: node:22-alpine
+    # 把 pnpm content-addressable store 指到 container 內 /pnpm-store（不在 mount 下），
+    # 避免污染 host 工作目錄。node_modules 也用 anonymous volume 與 host 區隔。
+    environment:
+      PNPM_HOME: /pnpm
+      PATH: /pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    command: sh -c "corepack enable && corepack prepare pnpm@10.23.0 --activate && pnpm config set store-dir /pnpm-store && pnpm install && pnpm serve"
+    volumes:
+      - ./frontend-v2:/app
+      - /app/node_modules
+      - frontend_v2_pnpm_store:/pnpm-store
+    working_dir: /app
+    restart: on-failure
+    ports:
+      - "8081:8081"
 
   postgres:
     container_name: postgres
