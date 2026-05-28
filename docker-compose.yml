@@ -50,11 +50,18 @@ services:
   frontend-v2:
     container_name: frontend-v2
     image: node:22-alpine
+    depends_on:
+      - backend
     # 把 pnpm content-addressable store 指到 container 內 /pnpm-store（不在 mount 下），
     # 避免污染 host 工作目錄。node_modules 也用 anonymous volume 與 host 區隔。
     environment:
       PNPM_HOME: /pnpm
       PATH: /pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      # CI=true 讓 pnpm 在無 TTY 時可自動清除不相容 node_modules
+      # （host macOS node_modules 與 container linux 平台二進位不一致時必須重裝）
+      CI: 'true'
+      # vite dev proxy 經 compose 內部網路打到 backend service
+      VITE_DEV_API_TARGET: http://backend:8000
     command: sh -c "corepack enable && corepack prepare pnpm@10.23.0 --activate && pnpm config set store-dir /pnpm-store && pnpm install && pnpm serve"
     volumes:
       - ./frontend-v2:/app
