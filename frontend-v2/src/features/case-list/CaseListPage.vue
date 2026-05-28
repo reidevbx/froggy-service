@@ -51,7 +51,7 @@ function closeDetail() {
         @update:state="setState"
       />
 
-      <div class="flex items-center justify-between text-xs text-neutral-700">
+      <div class="flex items-center justify-between text-xs text-neutral-800 font-medium">
         <span>共 {{ totalCount }} 件</span>
         <span v-if="loading" class="inline-flex items-center gap-1">
           <UIcon name="i-lucide-loader-circle" class="size-3.5 animate-spin" />

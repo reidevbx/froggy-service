@@ -92,7 +92,12 @@ const sorting = computed({
         :columns="columns"
         :loading="loading"
         sticky
-        :ui="{ tr: 'cursor-pointer hover:bg-primary-50/50' }"
+        :ui="{
+          thead: 'bg-transparent',
+          th: 'text-neutral-900 font-bold bg-transparent border-b border-neutral-200',
+          td: 'text-neutral-800',
+          tr: 'cursor-pointer hover:bg-white/60',
+        }"
         @select="(_e: Event, row: TableRow<CaseListItem>) => emit('row-click', row.original)"
       />
     </div>
@@ -102,7 +107,7 @@ const sorting = computed({
       <li
         v-for="c in data"
         :key="c.id"
-        class="bg-white/80 backdrop-blur-sm rounded-xl ring-1 ring-white/60 p-3 cursor-pointer hover:bg-primary-50/70 transition"
+        class="bg-white/80 backdrop-blur-sm rounded-xl ring-1 ring-white/60 p-3 cursor-pointer hover:bg-white/95 transition"
         @click="emit('row-click', c)"
       >
         <div class="flex items-center justify-between gap-2">

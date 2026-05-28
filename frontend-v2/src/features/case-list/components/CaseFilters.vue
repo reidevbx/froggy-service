@@ -68,7 +68,7 @@ function toggleState(id: string) {
 
     <!-- 分類 chips -->
     <div v-if="types.length" class="flex flex-wrap gap-2 items-center">
-      <span class="text-xs font-semibold text-neutral-700 mr-1">分類</span>
+      <span class="text-xs font-semibold text-neutral-800 mr-1">分類</span>
       <UButton
         v-for="t in types"
         :key="t.id"
