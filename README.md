@@ -14,14 +14,10 @@ Download [Docker Desktop](https://www.docker.com/products/docker-desktop) for Ma
 [Docker Compose](https://docs.docker.com/compose) will be automatically installed.
 On Linux, make sure you have the latest version of [Compose](https://docs.docker.com/compose/install/).
 
-**Linux Containers**
+**Containers**
 
-The Linux stack uses `Python`, `Node.js`, with `Postgres` for storage, `Redis` for caching and `Nginx` for local proxying.
-
-To save your time from image rebuild, pull the cache image from our [DockerHub registry](https://hub.docker.com/r/froggytaipei):
-```
-$ make pull-cache
-```
+The stack uses `Python` (Django + gunicorn) and `Node.js` (Vue 3 + Vite), with `Postgres` for storage.
+Caching uses Django's database cache (no Redis). The backend builds natively on arm64.
 
 Create your own `.env` file at root, e.g. using `.env.example`:
 ```
@@ -40,7 +36,7 @@ $ docker-compose down -v
 
 ### Deployment
 
-Deploy and manage Kubernetes deployment with [helm chart](helm/froggy-service).
+Frontend deploys to Cloudflare Pages, backend to Cloud Run. See [DEPLOY.md](DEPLOY.md).
 
 ### Architecture
 

@@ -11,21 +11,16 @@
 
 Froggy Service 是市民陳情／案件管理系統（議員辦公室使用）。
 
-- **後端**：Django 2.2 + DRF，Python 3.8（位於 `backend/`）
-- **前端**：Vue 2.5 + Element UI + Vuex，Node 10（位於 `frontend/`）
-- **核心領域**：`Case` 案件模型 + django-fsm 狀態機（draft → arranged → closed/disapproved）
-- **部署**：Docker + Helm/K8s + GCP Cloud Build + GCS
+- **後端**：Django 4.2 + DRF，Python 3.12，gunicorn（位於 `backend/`）
+- **前端**：Vue 3 + Vite + pnpm + Nuxt UI（Tailwind CSS 4），Node 22（位於 `frontend-v2/`）
+- **核心領域**：`Case` 案件模型 + django-fsm 狀態機（draft → arranged → closed/disapproved），
+  承辦後台用 Django admin
+- **部署**：前端 Cloudflare Pages、後端 Cloud Run（見 `DEPLOY.md`）；
+  media 走 GCS、static 走 whitenoise、cache 用 Django DB cache（無 Redis）
 
-## 本機開發（Apple Silicon / arm64）
+## 本機開發
 
-後端現代化（Django 4.2 / Python 3.12 / psycopg3）後，**後端已可在 arm64 原生 build**，
-不再需要 amd64 cache image 與 Rosetta 模擬：
-
-- 後端：`docker-compose up --build` 即可原生 build（psycopg[binary] 有 arm64 wheel）。
-- **前端仍需 `platform: linux/amd64`**：`node-sass==4.13.1` 在 arm64 無 binary，
-  node-gyp 編譯會失敗導致容器重啟迴圈。`docker-compose.yml` 已加此設定。
-  （此項待階段 2 前端現代化 node-sass→dart-sass 後可移除。）
-- 啟動前須先 `cp .env.example .env`。
+後端 arm64 原生 build（psycopg[binary] 有 arm64 wheel）；前端 Vue 3 + Vite + pnpm。
 
 啟動流程：
 ```
@@ -33,14 +28,20 @@ cp .env.example .env
 docker-compose up --build
 ```
 
-服務入口：主站 http://localhost/、後端 http://localhost:8000/api/swagger/、
-Django admin http://localhost:8000/admin/（test@test.test / 123456）。
+服務入口：
+- 前端（dev server）：http://localhost:8081
+- 後端 API / Swagger：http://localhost:8000/api/swagger/
+- Django admin：http://localhost:8000/admin/（test@test.test / 123456）
+
+前端 dev server 的 `/api` 由 Vite proxy 轉發到後端（`VITE_DEV_API_TARGET`，同源免 CORS）。
+本機 compose 服務：`backend`、`frontend-v2`、`postgres`。
 
 ## 已知問題
 
-- 前端圖片／字型硬編碼指向 `storage.googleapis.com/froggy-service/...`，
-  該 GCS bucket 已關閉公開存取（回 403），本機無法顯示。詳見 `REFACTORING_PLAN.md`。
+- Django admin 的 favicon 硬編碼指向已關閉公開存取的 GCS bucket
+  （`backend/templates/admin/base_site.html`），會 404 但不影響功能。
 
 ## 相關文件
 
-- `REFACTORING_PLAN.md`：現代化遷移計畫（依賴皆 EOL，待逐層升級）。
+- `DEPLOY.md`：部署指南（前端 Cloudflare Pages、後端 Cloud Run）。
+- `REFACTORING_PLAN.md`：現代化遷移計畫。

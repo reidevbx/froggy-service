@@ -15,11 +15,22 @@
 
 **判斷：這是「現代化遷移」而非「重新設計」。** 業務邏輯不爛，爛的是運行時基座。系統夠小、邊界清楚 → 重構可行性高。
 
-## 〇、已確認決策（2026-05-28）
+## 〇、已確認決策
 
+### 2026-05-28
 - **admin**：拆 django-suit 後改用 **Django 原生 admin**（零維護負擔，視覺美化暫不處理）
 - **Django 目標版本**：**4.2 LTS**（逐版 2.2 → 3.2 → 4.2）
 - **推進方式**：一路自主推進各階段，每完成里程碑即 commit 並回報，遇決策點再詢問
+
+### 2026-06-30（部署現代化方向轉變）
+- **前端策略**：放棄逐組件遷移舊 `frontend/`（Vue 2），改以全新 `frontend-v2/`
+  （Vue 3 + Vite + pnpm + Nuxt UI）**取代**；舊 `frontend/` 已刪除。
+- **部署架構**：退役 GKE / Helm / Cloud Build / KMS（議員辦公室營運級重裝備，
+  個人獨立開發過重）。改為前端 **Cloudflare Pages**、後端 **Cloud Run**。
+- **快取**：移除 Redis，改 Django **DB cache**（Cloud Run 無狀態；日後需要再補
+  Memorystore / Upstash）。
+- **storage**：media 走 GCS（憑證用 ADC）、static 走 whitenoise。
+- 部署細節見 `DEPLOY.md`。
 
 ## 二、選定策略：原地現代化（方案 A）
 
@@ -68,7 +79,13 @@
 
 **驗收：** 後端全測試通過；OpenAPI 契約與階段 0 snapshot 一致；arm64 原生啟動。
 
-### 階段 2：前端現代化（進行中 — 基礎骨架已建立，組件遷移待續）
+### 階段 2：前端現代化（策略轉變 — 改為 frontend-v2 全新重寫取代）
+
+> ⚠️ **2026-06-30 更新**：原「逐組件遷移舊 `frontend/`」策略已放棄。改以全新
+> `frontend-v2/`（Vue 3 + Vite + pnpm + Nuxt UI）重寫取代，舊 `frontend/` 已刪除。
+> frontend-v2 已完整接上後端 API、可正常 build，並接上 Cloudflare Pages 部署（見階段 4）。
+> 以下為原計畫紀錄（已不適用）。
+
 **目標：Vue 2.5 → Vue 3，Element UI → Element Plus，Node 10 → 20 LTS。**
 
 **已完成（建置基礎骨架）：**
@@ -104,13 +121,18 @@
 
 **驗收：** 本機開發圖片/字型正常顯示，無外部 403/CORS 錯誤。
 
-### 階段 4：基礎設施
-- [ ] 多架構 Docker image（linux/amd64 + linux/arm64）
-- [ ] 更新 Helm chart 對應新 image / 設定
-- [ ] 更新 Cloud Build pipeline
-- [ ] 移除 `docker-compose.yml` 過時的 `version` 欄位；frontend 不再需 `platform` workaround
+### 階段 4：部署現代化（✅ 完成 2026-06-30）
+退役 GKE / Helm / Cloud Build / KMS，改為輕量無伺服器架構（Cloudflare Pages + Cloud Run）：
+- [x] 後端 Cloud Run 化：移除 Redis（→ DB cache）、加 `django-cors-headers`、
+  whitenoise serve static、media 走 GCS（ADC）、gunicorn 吃 `$PORT`、
+  DB 支援 serverless Postgres（SSL / PORT 可配置）
+- [x] 前端 Cloudflare Pages：SPA fallback（`frontend-v2/public/_redirects`）、
+  build-time `VITE_API_BASE` 指向 Cloud Run 後端
+- [x] 刪除 `helm/`、`nginx/`、`cloudbuild*.yaml`、舊 `frontend/`
+- [x] `docker-compose.yml` 精簡為 `backend` / `postgres` / `frontend-v2`（移除 redis / proxy / frontend）
+- [x] 部署指南 `DEPLOY.md`
 
-**驗收：** CI/CD 全綠；arm64 與 amd64 皆可部署。
+**驗收：** 本機 `docker-compose up` 全綠；部署設定就緒（實際上線步驟見 `DEPLOY.md`）。
 
 ## 五、工作量與排序
 
