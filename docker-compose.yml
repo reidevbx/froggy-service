@@ -3,10 +3,6 @@ volumes:
     frontend_v2_pnpm_store: {}
 
 services:
-  redis:
-    container_name: ${REDIS_HOST}
-    image: redis:7-alpine
-
   backend:
     container_name: backend
     image: froggy-service-api
@@ -14,10 +10,8 @@ services:
       context: ./backend
     depends_on:
       - postgres
-      - redis
     volumes:
       - ./backend:/app
-      - ./helm/froggy-service/secret:/secret
     command: /app/scripts/start.sh
     entrypoint: /app/scripts/entrypoint.sh
     restart: on-failure
@@ -31,21 +25,8 @@ services:
     ports:
       - "8000:8000"
 
-  frontend:
-    container_name: frontend
-    image: node:20-alpine
-    command: sh -c "npm install && npm run serve"
-    volumes:
-      - ./.env:/app/.env:ro
-      - ./frontend:/app
-      - /app/node_modules
-    working_dir: /app
-    restart: on-failure
-    ports:
-      - "8080:8080"
-
-  # 新世代前端（並行開發中，見 frontend-v2/REWRITE_SPEC.md）。
-  # 本機開發直接連 http://localhost:8081；正式上線後改由 nginx /v2/ 分流。
+  # 前端（Vue 3 + Vite + pnpm）。本機開發直接連 http://localhost:8081；
+  # 正式環境部署到 Cloudflare Pages（見 DEPLOY.md）。
   # 用 node:22-alpine 以滿足 ESLint 10 / Firebase 12 對 Node >=20.19 的需求。
   frontend-v2:
     container_name: frontend-v2
@@ -60,7 +41,7 @@ services:
       # CI=true 讓 pnpm 在無 TTY 時可自動清除不相容 node_modules
       # （host macOS node_modules 與 container linux 平台二進位不一致時必須重裝）
       CI: 'true'
-      # vite dev proxy 經 compose 內部網路打到 backend service
+      # vite dev proxy 經 compose 內部網路打到 backend service（dev 同源免 CORS）
       VITE_DEV_API_TARGET: http://backend:8000
     command: sh -c "corepack enable && corepack prepare pnpm@10.23.0 --activate && pnpm config set store-dir /pnpm-store && pnpm install && pnpm serve"
     volumes:
@@ -78,16 +59,3 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     env_file: .env
-
-  proxy:
-    container_name: proxy
-    image: nginx:alpine
-    ports:
-      - "80:80"
-    depends_on:
-      - backend
-      - frontend
-    volumes:
-      - ./backend/media/:/media/
-      - ./backend/staticfiles/:/staticfiles/
-      - ./nginx/dev.conf:/etc/nginx/nginx.conf:ro
