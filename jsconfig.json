@@ -6,7 +6,7 @@
       "allowSyntheticDefaultImports": true,
       "baseUrl": "./",
       "paths": {
-        "@/*": ["frontend-v2/src/*"],
+        "@/*": ["frontend/src/*"],
       }
   }
 }

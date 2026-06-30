@@ -1,6 +1,6 @@
 volumes:
     postgres_data: {}
-    frontend_v2_pnpm_store: {}
+    frontend_pnpm_store: {}
 
 services:
   backend:
@@ -28,8 +28,8 @@ services:
   # 前端（Vue 3 + Vite + pnpm）。本機開發直接連 http://localhost:8081；
   # 正式環境部署到 Cloudflare Pages（見 DEPLOY.md）。
   # 用 node:22-alpine 以滿足 ESLint 10 / Firebase 12 對 Node >=20.19 的需求。
-  frontend-v2:
-    container_name: frontend-v2
+  frontend:
+    container_name: frontend
     image: node:22-alpine
     depends_on:
       - backend
@@ -45,9 +45,9 @@ services:
       VITE_DEV_API_TARGET: http://backend:8000
     command: sh -c "corepack enable && corepack prepare pnpm@10.23.0 --activate && pnpm config set store-dir /pnpm-store && pnpm install && pnpm serve"
     volumes:
-      - ./frontend-v2:/app
+      - ./frontend:/app
       - /app/node_modules
-      - frontend_v2_pnpm_store:/pnpm-store
+      - frontend_pnpm_store:/pnpm-store
     working_dir: /app
     restart: on-failure
     ports:

@@ -3,7 +3,7 @@
 本專案部署為輕量現代架構：
 
 ```
-前端 frontend-v2 (Vue 3 SPA)
+前端 frontend (Vue 3 SPA)
   └─> Cloudflare Pages（CDN + 自動 HTTPS）
           │ fetch  VITE_API_BASE  →  後端
           ▼
@@ -89,14 +89,14 @@ curl https://froggy-backend-xxxx.run.app/api/types   # → 200 JSON
 ### B1. 設定
 - **Build command**：`pnpm build`
 - **Build output directory**：`dist`
-- **Root directory**：`frontend-v2`
+- **Root directory**：`frontend`
 - **環境變數**（Production & Preview）：
   - `VITE_API_BASE=https://froggy-backend-xxxx.run.app/api`
   - `VITE_FIREBASE_API_KEY=...`
   - `VITE_FIREBASE_AUTH_DOMAIN=...`
   - `VITE_FIREBASE_PROJECT_ID=...`
 
-SPA fallback 由 `frontend-v2/public/_redirects` 提供（已含 `/* /index.html 200`）。
+SPA fallback 由 `frontend/public/_redirects` 提供（已含 `/* /index.html 200`）。
 
 ### B2. 部署
 **方式一：Git 整合（推薦）**
@@ -104,7 +104,7 @@ Cloudflare Dashboard → Pages → 連接 repo → 套用上面 B1 設定 → �
 
 **方式二：CLI**
 ```bash
-cd frontend-v2
+cd frontend
 pnpm install && pnpm build
 npx wrangler pages deploy dist --project-name froggy
 ```

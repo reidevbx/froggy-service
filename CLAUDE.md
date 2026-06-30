@@ -12,7 +12,7 @@
 Froggy Service 是市民陳情／案件管理系統（議員辦公室使用）。
 
 - **後端**：Django 4.2 + DRF，Python 3.12，gunicorn（位於 `backend/`）
-- **前端**：Vue 3 + Vite + pnpm + Nuxt UI（Tailwind CSS 4），Node 22（位於 `frontend-v2/`）
+- **前端**：Vue 3 + Vite + pnpm + Nuxt UI（Tailwind CSS 4），Node 22（位於 `frontend/`）
 - **核心領域**：`Case` 案件模型 + django-fsm 狀態機（draft → arranged → closed/disapproved），
   承辦後台用 Django admin
 - **部署**：前端 Cloudflare Pages、後端 Cloud Run（見 `DEPLOY.md`）；
@@ -34,7 +34,7 @@ docker-compose up --build
 - Django admin：http://localhost:8000/admin/（test@test.test / 123456）
 
 前端 dev server 的 `/api` 由 Vite proxy 轉發到後端（`VITE_DEV_API_TARGET`，同源免 CORS）。
-本機 compose 服務：`backend`、`frontend-v2`、`postgres`。
+本機 compose 服務：`backend`、`frontend`、`postgres`。
 
 ## 已知問題
 
