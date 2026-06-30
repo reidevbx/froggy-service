@@ -38,10 +38,6 @@ $ docker-compose down -v
 
 Frontend deploys to Cloudflare Pages, backend to Cloud Run. See [DEPLOY.md](DEPLOY.md).
 
-### Architecture
-
-![Architecture diagram](architecture.png)
-
 ### Licenses
 * Copyright (C) 2019 - 2019 台北市議員邱威傑辦公室. All rights reserved.
 * Distributed under the MIT
