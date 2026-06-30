@@ -1,0 +1,4 @@
+# Cloudflare Pages SPA fallback。
+# vue-router 用 history mode（createWebHistory），deep link 直接打到伺服器時，
+# 所有未命中靜態檔的路徑都回 index.html，交給前端路由處理（200，不是 301/302）。
+/*    /index.html   200
