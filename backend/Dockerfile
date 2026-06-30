@@ -20,3 +20,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY . .
+
+# Cloud Run 啟動指令（原由 helm command 提供）。gunicorn.sh 會 collectstatic +
+# compilemessages 後啟動 gunicorn，並吃平台注入的 $PORT。
+CMD ["./scripts/gunicorn.sh"]

@@ -41,14 +41,5 @@ class HealthCheckMiddleware(object):
             logger.exception(e)
             return HttpResponseBadRequest("db: cannot connect to database.")
 
-        # Call get_stats() to connect to each memcached instance and get it's stats.
-        # This can effectively check if each is online.
-        try:
-            from django_redis import get_redis_connection
-            for key in settings.CACHES.keys():
-                get_redis_connection(key)
-        except Exception as e:
-            logger.exception(e)
-            return HttpResponseBadRequest("cache: cannot connect to cache.")
-
+        # cache 已改用 DatabaseCache（與 DB 同源），無獨立 Redis 服務需探測。
         return HttpResponse("OK")

@@ -36,6 +36,7 @@ DJANGO_APPS = [
 ]
 
 THIRD_PARTY_APPS = [
+    'corsheaders',
     'rest_framework',
     'ckeditor',
     'storages',
@@ -61,6 +62,10 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 MIDDLEWARE = [
     'config.middlewares.HealthCheckMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    # whitenoise 緊接 SecurityMiddleware，讓 Django 自己 serve admin static（免 GCS static bucket）
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+    # corsheaders 須在 CommonMiddleware 之前，放行前端（Cloudflare Pages）跨網域呼叫
+    'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -79,6 +84,13 @@ SECRET_KEY = env.str('SECRET_KEY')
 # DOMAINS
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['*'])
 DOMAIN = env.str('DOMAIN')
+
+# CORS
+# ------------------------------------------------------------------------------
+# 前後端分離部署（前端 Cloudflare Pages、後端 Cloud Run）需放行前端網域跨來源呼叫。
+# dev 走 Vite proxy 同源，不需設此值。production 填前端正式網域，例如：
+#   CORS_ALLOWED_ORIGINS=https://froggy.pages.dev,https://your-domain.tw
+CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[])
 
 # EMAIL CONFIGURATION
 # ------------------------------------------------------------------------------
@@ -108,7 +120,12 @@ DATABASES = {
         'USER': env.str('POSTGRES_USER'),
         'PASSWORD': env.str('POSTGRES_PASSWORD'),
         'HOST': env.str('POSTGRES_HOST'),
-        'PORT': 5432,
+        # PORT 可配置；serverless Postgres（Neon/Supabase）多為 5432。
+        'PORT': env.int('POSTGRES_PORT', default=5432),
+        # serverless Postgres 需 TLS，設 POSTGRES_SSLMODE=require；本機 docker-compose 用 disable。
+        'OPTIONS': {
+            'sslmode': env.str('POSTGRES_SSLMODE', default='disable'),
+        },
     },
 }
 
@@ -277,19 +294,13 @@ REST_FRAMEWORK = {
 
 # Cache
 # ------------------------------------------------------------------------------
-
-REDIS_URL = 'redis://{host}:{port}'.format(
-    host=env.str('REDIS_HOST'),
-    port=env.int('REDIS_PORT', default=6379)
-)
-
+# 用 Django 內建 DatabaseCache，免額外 Redis 服務（Cloud Run 無狀態、跨實例共享）。
+# cache table 由 `python manage.py createcachetable` 建立。
+# 日後若需更高效/即時的快取，可改回 Redis（Memorystore / Upstash）。
 CACHES = {
     'default': {
-        'BACKEND': 'django_redis.cache.RedisCache',
-        'LOCATION': REDIS_URL,
-        'OPTIONS': {
-            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-        }
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'froggy_cache',
     }
 }
 
@@ -381,14 +392,19 @@ FIREBASE_SA_PATH = env.str('FIREBASE_SA_PATH', default='')
 
 USE_GCS = env.bool('USE_GCS', default=False)
 
+# Static（admin 後台靜態檔）一律由 whitenoise serve，免 GCS static bucket。
+# 用非 manifest 的壓縮版：vendored 第三方 static（如 highcharts）缺 sourcemap，
+# ManifestStaticFilesStorage 會嚴格檢查引用而中斷 collectstatic；admin static 不需
+# hash cache-busting，CompressedStaticFilesStorage 仍提供 gzip 與 cache header。
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
+
 if USE_GCS:
-    STATICFILES_STORAGE = 'config.storages.StaticFileStorage'
+    # Media（使用者上傳的案件附件）須持久化到 GCS——Cloud Run 無狀態，本地檔會遺失。
+    # static 不走 GCS（改用 whitenoise），故此處只設 media 與 case/temp bucket。
     DEFAULT_FILE_STORAGE = 'config.storages.MediaStorage'
     GS_PROJECT_ID = env.str('GS_PROJECT_ID')
     GS_MEDIA_BUCKET = env.str('GS_MEDIA_BUCKET')
-    GS_STATIC_BUCKET = env.str('GS_STATIC_BUCKET')
     MEDIA_URL = f'https://{GS_MEDIA_BUCKET}.storage.googleapis.com/'
-    STATIC_URL = f'https://{GS_STATIC_BUCKET}.storage.googleapis.com/'
     GS_CASE_BUCKET = env.str('GS_CASE_BUCKET')
     GS_TEMP_BUCKET = env.str('GS_TEMP_BUCKET')
 

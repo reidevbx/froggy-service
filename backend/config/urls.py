@@ -25,8 +25,10 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
-    # All Kubernetes services must serve a 200 page at '/', set admin page as index
-    path('', admin.site.urls, name='admin'),
+    # admin 一律掛 /admin/。原本為了 K8s ingress 健康檢查（'/' 需 200）把 admin 掛在
+    # root，但那會讓 admin 的 catch-all 攔截 /api/* 導向 login；改用 Cloud Run 後健康
+    # 檢查走 /healthz（HealthCheckMiddleware 直接回 200），不再需要此 hack。
+    path('admin/', admin.site.urls, name='admin'),
     path('api/', include(api.urls)),
     path('api-auth/', include('rest_framework.urls', namespace='rest_framework')),
     path('api/swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger'),
@@ -37,4 +39,3 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns[0] = path('admin/', admin.site.urls, name='admin')

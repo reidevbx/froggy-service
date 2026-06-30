@@ -1,11 +1,7 @@
-import pickle
+from django.core.cache import cache
 from django.core.management.base import BaseCommand
-from django_redis import get_redis_connection
 
 from apps.cases import insights
-
-
-cache = get_redis_connection('default')
 
 
 class Command(BaseCommand):
@@ -13,7 +9,7 @@ class Command(BaseCommand):
     def handle(self, **options):
         for data_func_name in insights.__all__:
             func = getattr(insights, data_func_name)
-            data = pickle.dumps(func())
-            cache.set(func.__name__, data)
+            # timeout=None：永久快取（沿用原 Redis 無 TTL 行為），由本 command 重算覆蓋。
+            cache.set(func.__name__, func(), None)
 
         print('Insights data successfully cached!')

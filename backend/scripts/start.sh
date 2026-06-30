@@ -6,6 +6,7 @@ set -o nounset
 set -o xtrace
 
 python manage.py migrate
+python manage.py createcachetable
 python manage.py compilemessages
 python manage.py collectstatic --noinput --verbosity 0
 

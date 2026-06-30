@@ -1,4 +1,4 @@
-import pickle
+from django.core.cache import cache
 from django.db.models import Q
 
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet, ViewSet
@@ -8,8 +8,6 @@ from rest_framework.pagination import LimitOffsetPagination
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticatedOrReadOnly, AllowAny
-
-from django_redis import get_redis_connection
 
 from apps.users.authentication import AccountKitUserAuthentication
 from apps.arranges.models import Arrange
@@ -134,9 +132,9 @@ class CaseInsightViewSet(ViewSet):
 
     @staticmethod
     def get_data_from_cache(func):
-        cache = get_redis_connection('default')
+        # DatabaseCache 自帶序列化，直接存取 Python 物件；miss 時即時計算 fallback。
         cached_data = cache.get(func.__name__)
-        return pickle.loads(cached_data) if cached_data else func()
+        return cached_data if cached_data is not None else func()
 
     @action(methods=['GET'], detail=False)
     def case_type_pie(self, request):
